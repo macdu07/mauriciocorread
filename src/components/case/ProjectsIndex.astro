@@ -18,6 +18,10 @@ const titleLongest = Math.max(...t.title.split(' ').map((w) => w.length));
 const titleFit = (88 / (titleLongest * 0.5)).toFixed(2);
 // Rotación de carteles: anchos distintos por fila, como una edición impresa.
 const spans = [7, 5, 5, 7, 12, 4, 4, 4, 12];
+const cardSpans = projects.map((_, i) => spans[i % spans.length]);
+// The last poster fills whatever its row leaves free, so the grid never ends on a gap.
+const lastRowUsed = cardSpans.slice(0, -1).reduce((row, span) => (row + span > 12 ? span : (row + span) % 12), 0);
+if (cardSpans.length) cardSpans[cardSpans.length - 1] = 12 - lastRowUsed;
 const categories = [...new Set(projects.flatMap((p) => p.categories))].filter(
   (c) => !projects.every((p) => p.categories.includes(c)),
 );
@@ -46,7 +50,7 @@ const categories = [...new Set(projects.flatMap((p) => p.categories))].filter(
   <ul class="pindex__grid" role="list" data-pindex-list data-layout="grid">
     {projects.map((p, i) => {
       const tone = projectTone(p.order);
-      const span = spans[i % spans.length];
+      const span = cardSpans[i];
       return (
         <li class={`pcard pcard--span-${span}`} data-flip-id={p.slug} data-cats={JSON.stringify(p.categories)}>
           <a class={`pcard__link pcard--${tone}`} data-surface={tone} href={projectHref(locale, p.slug)} data-cursor={t.viewCase} data-index-row={p.slug}>
@@ -162,6 +166,7 @@ const categories = [...new Set(projects.flatMap((p) => p.categories))].filter(
     grid-auto-flow: dense;
     gap: var(--space-l);
   }
+  .pcard--span-8 { grid-column: span 8; }
   .pcard--span-7 { grid-column: span 7; }
   .pcard--span-5 { grid-column: span 5; }
   .pcard--span-4 { grid-column: span 4; }
@@ -178,6 +183,7 @@ const categories = [...new Set(projects.flatMap((p) => p.categories))].filter(
   .pcard--span-4 .pcard__link {
     align-content: start;
   }
+  .pcard--span-8 .pcard__name,
   .pcard--span-7 .pcard__name {
     font-size: clamp(3.4rem, 6vw, 7rem);
   }
