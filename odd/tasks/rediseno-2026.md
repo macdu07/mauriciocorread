@@ -43,6 +43,7 @@ Entrega: `ask-on-risk`. Commits autorizados por Mauricio el 2026-12-23; push de 
 - 2026-12-24, Mauricio: «me gustaria ambientar el sitio con imagenes, podemos hacer uso de ElevenLabs para generar las imagenes».
 - 2026-12-24, Mauricio: «sí, genera las cinco con ese estilo» (imágenes) y «ahora el favicon, el logo tiene un fondo y no deja padding al rededor, no me gusta eso». Favicon cuadrado, con la M al 62,5% del ancho.
 - 2026-12-24, Mauricio: «lo botones atuales estan bien, pero me gustaria que tuvieran algo mas, que fueran mucho mas crativos, algun efecto elegante y suave». Componente `ButtonLink.astro`.
+- 2026-12-24, Mauricio: «En el footer, el link de Volver arriba, ponle un icono tambien por favor».
 - Revisión nativa de `3dbf0de` a `cda7bee` (riesgo y fiabilidad), autorizada por Mauricio: aprobada tras una corrección, `c52101b`: «Volver a proyectos» no hacía nada en una pestaña nueva. Aviso no bloqueante, corregido aparte: sin caché de retroceso, las tarjetas estaban invisibles al volver. Ambos reproducidos antes de corregir.
 - Pendiente: fusión y despliegue.
 
