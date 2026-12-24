@@ -47,7 +47,7 @@ src/
     projects/{es,en}/    # casos de estudio
     services/{es,en}/
     settings/            # navegación, contacto, redes
-  assets/                # imágenes procesadas por astro:assets
+  assets/                # imágenes procesadas por astro:assets (projects/, services/, ambient/)
   components/
     ui/                  # Button (shadcn), ProjectCard, Facts, ArrowLink, Icon, Particles
     sections/            # secciones del Inicio; Contact cierra casi todas las páginas
@@ -63,7 +63,7 @@ src/
 
 1. **Sin textos fijos en componentes.** Todo texto visible sale de las colecciones en `src/content/`. Las etiquetas menores de interfaz van en `src/i18n/`. Así se podrá conectar Strapi más adelante cambiando solo los *loaders* de `content.config.ts`, sin tocar componentes ni esquemas.
 2. **Nunca inventar** cifras, testimonios, clientes, resultados ni años de proyectos. Lo pendiente se marca y se le consulta a Mauricio.
-3. **Retrato:** el único permitido es `src/assets/mauricio-correa.webp` (aprobado por Mauricio el 23 de diciembre de 2026). No añadir otras fotos suyas.
+3. **Retrato:** el único permitido es `src/assets/mauricio-correa.webp` (aprobado por Mauricio el 23 de diciembre de 2026). No añadir otras fotos suyas ni generarlas con IA. Las imágenes de ambiente siguen la serie descrita en `DESIGN.md`.
 4. Voz: primera persona, cercana, profesional, directa y en español natural.
 5. Cada cambio de contenido se hace en **ES y EN**.
 6. Las herramientas y tecnologías se nombran **solo en «Sobre mí»**. El resto del sitio habla de resultados.

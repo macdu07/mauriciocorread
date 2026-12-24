@@ -31,6 +31,7 @@
   },
   "process": {
     "title": "Cómo trabajo",
+    "image": "../../../assets/ambient/proceso.webp",
     "steps": [
       {
         "title": "Descubrir",

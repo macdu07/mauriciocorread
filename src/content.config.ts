@@ -39,7 +39,7 @@ const titledItem = z.object({ title: z.string(), body: z.string() });
 
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/pages' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     meta: z.object({ title: z.string(), description: z.string() }),
     // Inicio
     hero: z
@@ -47,7 +47,7 @@ const pages = defineCollection({
       .optional(),
     work: z.object({ title: z.string(), lead: z.string(), all: link }).optional(),
     capabilities: z.object({ title: z.string(), lead: z.string(), link }).optional(),
-    process: z.object({ title: z.string(), steps: z.array(titledItem) }).optional(),
+    process: z.object({ title: z.string(), image: image().optional(), steps: z.array(titledItem) }).optional(),
     career: z.object({ title: z.string(), body: z.string(), link }).optional(),
     contact: z.object({ title: z.string(), body: z.string(), whatsappLabel: z.string(), emailLabel: z.string() }).optional(),
     // Páginas interiores
@@ -70,7 +70,7 @@ const pages = defineCollection({
         lead: z.string(),
         story: z.array(z.string()),
         facts: z.array(z.object({ value: z.string(), label: z.string() })),
-        approach: z.object({ title: z.string(), body: z.array(z.string()), link }),
+        approach: z.object({ title: z.string(), image: image().optional(), body: z.array(z.string()), link }),
         experienceTitle: z.string(),
         experience: z.array(z.object({ period: z.string(), role: z.string(), company: z.string(), body: z.string() })),
         skillsTitle: z.string(),
@@ -122,7 +122,7 @@ const projects = defineCollection({
 
 const services = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/services' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     order: z.number(),
     short: z.string(),
@@ -130,6 +130,8 @@ const services = defineCollection({
     deliverables: z.array(z.string()),
     forWho: z.string().optional(),
     related: z.array(z.string()).optional(),
+    // Imagen de ambiente (decorativa): no representa un proyecto real.
+    image: image().optional(),
   }),
 });
 

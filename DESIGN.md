@@ -47,6 +47,15 @@ Geist para todo, peso 500 en titulares y 400 en lectura. Los titulares se cierra
 - La información se separa con líneas de 1px y espacio, no con tarjetas.
 - Los proyectos van en un marco crema con la captura centrada. El primero ocupa todo el ancho y suma la vista móvil.
 
+## Imágenes de ambiente
+
+Una sola serie: bodegones de papel mate sobre crema, con luz de ventana desde arriba a la izquierda. Cartas crema y gris cálido, alguna en gunmetal y **una sola pieza naranja** por imagen. Recogen los cuadros de la portada y cada una representa la idea de su sección.
+
+- Son decorativas: `alt=""`. Nunca simulan un proyecto, un cliente, una oficina ni a Mauricio.
+- Sin personas, manos, pantallas, texto ni logotipos.
+- Viven en `src/assets/services/` y `src/assets/ambient/`, en webp de 1600px (2048px la panorámica), servidas con calidad 75 para conservar la textura del papel, y se enlazan desde el contenido con el campo `image`.
+- Se generan en ElevenLabs con `gpt-image-2.5-sunburst`, usando `diseno-ui-ux.webp` como referencia de estilo.
+
 ## Movimiento
 
 Solo seis gestos. Usan `--ease-soft`, salvo el menú (`--ease-gentle`, que arranca despacio) y los cuadros (lineal):

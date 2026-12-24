@@ -1,4 +1,5 @@
 ---
+import { Picture } from 'astro:assets';
 import { projectHref, type getPage, type Locale, type Project, type Service } from '@/i18n';
 
 interface Props {
@@ -15,7 +16,14 @@ const { services, projects, labels, locale } = Astro.props;
     const related = (service.related ?? []).map((slug) => projects.find((p) => p.slug === slug)).filter((p): p is Project => !!p);
     return (
       <section id={service.slug} aria-labelledby={`${service.slug}-titulo`} class="grid gap-x-12 gap-y-8 border-t py-14 lg:grid-cols-12 lg:py-20">
-        <h2 data-reveal id={`${service.slug}-titulo`} class="max-w-[12ch] text-heading lg:col-span-5">{service.title}</h2>
+        <div class="lg:col-span-5">
+          <h2 data-reveal id={`${service.slug}-titulo`} class="max-w-[12ch] text-heading">{service.title}</h2>
+          {service.image && (
+            <div data-reveal style="--i:1" class="mt-8 lg:mt-12">
+              <Picture src={service.image} alt="" quality={75} formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 640, 960, 1280]} sizes="(min-width: 1344px) 520px, (min-width: 1024px) 38vw, 92vw" class="aspect-[3/2] w-full rounded-lg object-cover" />
+            </div>
+          )}
+        </div>
         <div data-reveal class="lg:col-span-7">
           <p class="max-w-[58ch] text-lead">{service.description}</p>
           <div class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2">
