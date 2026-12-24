@@ -80,9 +80,10 @@ const langHref = locale === 'en' ? alternate.es : alternate.en;
           e.preventDefault();
           history.back();
         });
-        // Al llegar a un punto concreto de la página, lo visible ya está ahí: sin segundo fundido.
+        // Al volver o al llegar a un punto concreto, lo visible ya está ahí: sin segundo fundido.
         addEventListener('pagereveal', function (e) {
-          if (!e.viewTransition || !location.hash) return;
+          var entry = performance.getEntriesByType('navigation')[0];
+          if (!e.viewTransition || !(location.hash || (entry && entry.type === 'back_forward'))) return;
           document.querySelectorAll('[data-reveal]').forEach(function (el) {
             var box = el.getBoundingClientRect();
             if (box.top < innerHeight && box.bottom > 0) el.classList.add('is-in', 'is-instant');
