@@ -7,3 +7,6 @@ dist
 
 # Caché local del hook de Impeccable
 .impeccable/hook.cache.json
+
+# índice de skills generado por herramientas de IA
+.atl/
