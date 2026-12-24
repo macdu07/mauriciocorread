@@ -29,12 +29,14 @@ Entrega: `ask-on-risk`. Commits autorizados por Mauricio el 2026-12-23; push de 
 - Decisión: el índice de proyectos pierde el filtro y el selector de vista; con 13 proyectos casi cada categoría tenía uno solo.
 - Decisión: orden y destacados nuevos (Obrixor, K AZAEL, Encanto Amatista, Daca Trader, Spartan Helmets). Se cambian con `order` y `featured`.
 - Verificación (2026-12-23): `pnpm check` 0 errores; `pnpm build` 37 páginas; enlaces internos, `h1` e ids correctos; sin desbordes a 320, 390, 1024 y 1440; menú, FAQ y enlace de salto con teclado; movimiento reducido visible sin animación; hash de CSP al día. Lighthouse 100 en las cuatro categorías en Inicio y en el caso Obrixor (servidor local).
-- Sin probar: imagen Docker, Safari y Firefox, dispositivos reales.
+- Sin probar: Safari y Firefox, dispositivos reales.
 - Verificador independiente (2026-12-23): sin bloqueos. Instalación con lockfile y build reproducidos en copia limpia, también con los filtros de `.dockerignore`; ninguna URL publicada desaparece; paridad ES/EN en 25 pares. Los 403 de Spartan y X Sports eran protección contra robots: abren bien en el navegador.
 - Mauricio (2026-12-23): «Deja el retrato en blanco y negro, lo demás está correcto». Quedan aprobados el retrato, el texto del reto de Obrixor, los cinco proyectos de Inicio y «Colombia y Estados Unidos».
 - Commits en la rama: `867eb58` base técnica (T1), `6639a06` rediseño y contenido (T1-T3), `99f1a1c` tarjeta para compartir (T4), `7ec7bfd` documentación (T4).
 - Revisión nativa de `867eb58` (lentes de riesgo y fiabilidad): aprobada y confirmada. Un aviso no bloqueante, `cn()` no reconocía los tamaños propios; reproducido y corregido en un commit aparte. El rediseño completo excede el tamaño que admite la revisión nativa y, por decisión de Mauricio, solo se revisó la base técnica.
 - Pull request 1 abierto el 2026-12-23. Después, a petición de Mauricio, «Sobre mí» suma una sección sobre su forma de trabajar con IA. Mauricio confirmó: «sí, Obrixor lo construí yo solo con IA, agrégalo». Sin confirmar y fuera del texto: si terminó el curso Generative AI Leader.
+- Imagen Docker probada en arm64: rutas, redirecciones, 404, caché, gzip y cabeceras correctos. Coolify despliega solo al actualizar `main`.
+- 2026-12-24, Mauricio: «quiero en el hero del homepage esta animacion en el fondo: https://codepen.io/Johnm__/pen/qZqgGJ». Adaptada a la paleta, solo CSS.
 - Pendiente: fusión y despliegue.
 
 Risk: item 5 (dependencias nuevas y CSP del despliegue)

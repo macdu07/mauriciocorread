@@ -1,0 +1,70 @@
+---
+/*
+ * Fondo de cuadros que ascienden. Adaptado de «CSS particle style animation», de John
+ * (https://codepen.io/Johnm__/pen/qZqgGJ), con licencia MIT de los pens públicos de CodePen.
+ * Medidas en em, desenfoque en px y tiempos en segundos. El retraso es negativo para que
+ * los cuadros ya estén repartidos al cargar.
+ */
+const squares = [
+  { w: 1, h: 1, blur: 0, time: 9.5, start: 3 },
+  { w: 3, h: 1.5, blur: 5, time: 17, start: 9 },
+  { w: 1, h: 2, blur: 0, time: 8, start: 6 },
+  { w: 1.5, h: 1, blur: 3, time: 13, start: 2 },
+  { w: 2, h: 1.25, blur: 2, time: 11, start: 8 },
+  { w: 2, h: 2.5, blur: 1, time: 9, start: 5 },
+  { w: 2, h: 5, blur: 2.5, time: 12, start: 7 },
+  { w: 3, h: 1, blur: 6, time: 18, start: 12 },
+  { w: 2.4, h: 3, blur: 0.5, time: 12, start: 1.5 },
+  { w: 1, h: 1, blur: 0, time: 10.5, start: 7.5 },
+];
+---
+
+<div class="particles" aria-hidden="true">
+  {squares.map((s) => <span style={`width:${s.w}em;height:${s.h}em;--blur:${s.blur}px;--time:${s.time}s;--start:-${s.start}s`} />)}
+</div>
+
+<style>
+  .particles {
+    /* Con movimiento reducido no hay fondo: la regla global dejaría un bucle de 0,01 ms. */
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .particles {
+      --slow: 1;
+      position: absolute;
+      /* Baja hasta el aire de la sección siguiente, para que no se note dónde termina. */
+      inset: 0 0 -5rem;
+      z-index: -1;
+      container-type: size;
+      display: flex;
+      justify-content: space-around;
+      overflow: hidden;
+      pointer-events: none;
+      mask-image: linear-gradient(to bottom, transparent, #000 55%, #000 80%, transparent);
+    }
+    .particles span {
+      flex: none;
+      align-self: flex-end;
+      background: color-mix(in oklab, var(--foreground) 9%, transparent);
+      filter: blur(var(--blur));
+      animation: rise calc(var(--time) * var(--slow)) linear var(--start) infinite;
+    }
+    /* En pantallas estrechas, menos cuadros y más lentos: el recorrido es más alto. */
+    @media (max-width: 47.99rem) {
+      .particles {
+        --slow: 1.5;
+      }
+      .particles span:nth-child(3n) {
+        display: none;
+      }
+    }
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(100%) rotate(-50deg);
+    }
+    to {
+      transform: translateY(calc(-100cqh - 100%)) rotate(20deg);
+    }
+  }
+</style>

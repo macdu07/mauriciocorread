@@ -2,8 +2,10 @@
 import { Picture } from 'astro:assets';
 import portrait from '@/assets/mauricio-correa.webp';
 import { buttonVariants } from '../ui/button';
+import Icon from '../ui/Icon.astro';
 import NewTabHint from '../ui/NewTabHint.astro';
-import { whatsappHref, type getPage, type Settings } from '@/i18n';
+import Particles from '../ui/Particles.astro';
+import { toLocale, ui, whatsappHref, type getPage, type Settings } from '@/i18n';
 
 interface Props {
   hero: NonNullable<Awaited<ReturnType<typeof getPage>>['hero']>;
@@ -12,6 +14,8 @@ interface Props {
 const { hero, settings } = Astro.props;
 ---
 
+<div class="hero relative isolate">
+<Particles />
 <section class="shell grid items-end gap-x-12 gap-y-12 pt-10 pb-4 md:grid-cols-12 lg:pt-16">
   <div class="md:col-span-8">
     <h1 data-reveal class="max-w-[17ch] text-display">{hero.title}</h1>
@@ -23,6 +27,30 @@ const { hero, settings } = Astro.props;
   </div>
   <figure data-reveal style="--i:2" class="md:col-span-4">
     <Picture src={portrait} alt={hero.portraitAlt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 640, 864]} sizes="(min-width: 768px) 30vw, 90vw" loading="eager" fetchpriority="high" class="aspect-square w-full rounded-lg object-cover md:aspect-[4/5]" />
-    <figcaption class="mt-3 text-base text-muted-foreground">{settings.siteName}, {settings.location}</figcaption>
+    <figcaption class="mt-3 flex items-center justify-between gap-4 text-base text-muted-foreground">
+      {settings.siteName}, {settings.location}
+      <!-- WCAG 2.2.2: todo movimiento continuo se puede detener. Sin JavaScript. -->
+      <label class="motion-toggle -my-1 size-8 shrink-0 cursor-pointer place-items-center rounded-full transition-colors duration-300 hover:text-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring">
+        <input type="checkbox" class="peer sr-only" />
+        <span class="sr-only">{ui[toLocale(Astro.currentLocale)].pauseMotion}</span>
+        <Icon name="pause" class="size-5 peer-checked:hidden" />
+        <Icon name="play" class="hidden size-5 peer-checked:block" />
+      </label>
+    </figcaption>
   </figure>
 </section>
+</div>
+
+<style>
+  .motion-toggle {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .motion-toggle {
+      display: grid;
+    }
+  }
+  .hero:has(.motion-toggle input:checked) :global(.particles span) {
+    animation-play-state: paused;
+  }
+</style>

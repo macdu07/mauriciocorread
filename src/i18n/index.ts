@@ -5,8 +5,8 @@ export type Locale = (typeof locales)[number];
 
 /** Etiquetas menores de interfaz que no pertenecen a ninguna colección. */
 export const ui = {
-  es: { newTab: 'abre en otra pestaña' },
-  en: { newTab: 'opens in a new tab' },
+  es: { newTab: 'abre en otra pestaña', pauseMotion: 'Pausar la animación del fondo' },
+  en: { newTab: 'opens in a new tab', pauseMotion: 'Pause the background animation' },
 } satisfies Record<Locale, Record<string, string>>;
 
 export function toLocale(value: string | undefined): Locale {

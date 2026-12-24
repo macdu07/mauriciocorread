@@ -49,7 +49,7 @@ src/
     settings/            # navegación, contacto, redes
   assets/                # imágenes procesadas por astro:assets
   components/
-    ui/                  # Button (shadcn), ProjectCard, Facts, ArrowLink, Icon
+    ui/                  # Button (shadcn), ProjectCard, Facts, ArrowLink, Icon, Particles
     sections/            # secciones del Inicio; Contact cierra casi todas las páginas
     page/                # bloques de páginas interiores
     case/                # caso de estudio
@@ -78,9 +78,9 @@ src/
 
 ## Reglas de movimiento
 
-- Suave y escaso: solo los cuatro gestos descritos en `DESIGN.md`. No añadir librerías de animación.
+- Suave y escaso: solo los gestos descritos en `DESIGN.md`. No añadir librerías de animación.
 - Animar solo `transform`, `opacity` y color. El contenido es visible sin JS.
-- Respetar siempre `prefers-reduced-motion`.
+- Respetar siempre `prefers-reduced-motion`. Todo movimiento continuo debe poder pausarse.
 - Si cambia el script en línea de `BaseLayout.astro`, actualizar su hash en `security-headers.conf`.
 
 ## Calidad mínima antes de dar algo por terminado
