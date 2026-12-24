@@ -1,4 +1,5 @@
 ---
+import Icon from '../ui/Icon.astro';
 import { buttonVariants } from '../ui/button';
 import type { Settings } from '@/i18n';
 
@@ -30,8 +31,8 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
           ))}
         </ul>
       </nav>
-      <a href={langHref} hreflang={langSwitch.lang} lang={langSwitch.lang} class="py-2 text-base text-muted-foreground transition-colors duration-300 hover:text-foreground">
-        {langSwitch.label}<span class="sr-only"> {langSwitch.name}</span>
+      <a href={langHref} hreflang={langSwitch.lang} lang={langSwitch.lang} class="inline-flex items-center gap-1.5 py-2 text-[0.875rem] text-muted-foreground transition-colors duration-300 hover:text-foreground">
+        <Icon name="globe" class="size-4.5" />{langSwitch.label}<span class="sr-only"> {langSwitch.name}</span>
       </a>
       <a href={navCta.href} aria-current={current(navCta.href)} class={buttonVariants({ size: 'sm' })}>{navCta.label}</a>
     </div>
@@ -60,7 +61,9 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
       </ul>
     </nav>
     <p class="mt-8" style={`--i:${settings.nav.length + 1}`} data-menu-item>
-      <a href={langHref} hreflang={langSwitch.lang} lang={langSwitch.lang} class="link inline-block py-2">{langSwitch.name}</a>
+      <a href={langHref} hreflang={langSwitch.lang} lang={langSwitch.lang} class="group inline-flex items-center gap-2 py-2">
+        <Icon name="globe" class="size-5" /><span class="link group-hover:decoration-current">{langSwitch.name}</span>
+      </a>
     </p>
   </div>
 </header>
