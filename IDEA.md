@@ -432,7 +432,7 @@ mauriciocorread/
 ## 11. Recursos y pendientes
 
 **Disponibles**
-- Logo M en SVG en 5 colores: `/Volumes/Workspace/Studio/Clients/Mauricio Correa/Brand/`.
+- Logo M en SVG en 5 colores: `/Volumes/Workspace/Estudio/Clientes/Mauricio Correa/Brand/`.
 - Paleta y reglas de marca: `Skills/content-mauricio-correa/references/brand.md`.
 - Referencias visuales: `Web Resources/`.
 - Textos completos de los 8 casos y de todas las secciones en la web actual.

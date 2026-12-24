@@ -35,12 +35,12 @@ Bilingual: Spanish (default, `/`) and English (`/en`). Replaces maurouix.com ("M
 ## Brand Commitments
 
 - Brand name: Mauricio Correa. Professional title: "UI/UX Web Designer & Web Developer". Voice: first person, close, professional, direct, natural Spanish; explain decisions in terms clients understand, not tool jargon.
-- Logo: the geometric M symbol (SVGs in `/Volumes/Workspace/Studio/Clients/Mauricio Correa/Brand/`).
+- Logo: the geometric M symbol (SVGs in `/Volumes/Workspace/Estudio/Clientes/Mauricio Correa/Brand/`).
 - Palette (binding): CM-CREAM #F8F3EA, CM-TURQUOISE #00AEAE, CM-ORANGE #FF6B30, CM-RED #EB3D40 (occasional), CM-GUNMETAL #1D2730. Preferred combination orange + turquoise + cream with gunmetal support. Reduce large continuous cream surfaces.
 - Type: Geist is the system face (binding); a condensed display face is approved only for giant poster headlines.
 - Visual language (binding): constructivist composition, surreal imagery tied to the content, duotone finish with soft gradients, colour light and fine grain; flat editorial type (no 3D letters). Excluded: worn textures, dry brush, speed lines, decorative rays, brush underlines.
 - Mauricio does not appear: no photos of him on the site.
-- Visual references pinned by Mauricio: retro-futurist editorial posters (`/Volumes/Workspace/Studio/Clients/Mauricio Correa/Web Resources/`).
+- Visual references pinned by Mauricio: retro-futurist editorial posters (`/Volumes/Workspace/Estudio/Clientes/Mauricio Correa/Web Resources/`).
 
 ## Evidence on Hand
 
