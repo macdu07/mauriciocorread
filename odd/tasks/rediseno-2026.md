@@ -45,6 +45,7 @@ Entrega: `ask-on-risk`. Commits autorizados por Mauricio el 2026-12-23; push de 
 - 2026-12-24, Mauricio: «lo botones atuales estan bien, pero me gustaria que tuvieran algo mas, que fueran mucho mas crativos, algun efecto elegante y suave». Componente `ButtonLink.astro`.
 - 2026-12-24, Mauricio: «En el footer, el link de Volver arriba, ponle un icono tambien por favor».
 - Revisión nativa de `3dbf0de` a `cda7bee` (riesgo y fiabilidad), autorizada por Mauricio: aprobada tras una corrección, `c52101b`: «Volver a proyectos» no hacía nada en una pestaña nueva. Aviso no bloqueante, corregido aparte: sin caché de retroceso, las tarjetas estaban invisibles al volver. Ambos reproducidos antes de corregir.
+- Mauricio (2026-12-24): «Si, me gustan mucho los cotones y lo demas». Revisión nativa de `6c3e3fa` a `f0ac3ba`, autorizada: aprobada. Un aviso no bloqueante, corregido aparte: el texto de los botones desaparecía al imprimir.
 - Pendiente: fusión y despliegue.
 
 Risk: item 5 (dependencias nuevas y CSP del despliegue)

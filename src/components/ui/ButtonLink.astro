@@ -123,4 +123,18 @@ const grow = Math.ceil(label.length * 2.1 + 14);
   .btn:active {
     transform: scale(0.98);
   }
+  /* En papel o PDF los fondos no suelen imprimirse: texto sólido y contorno. */
+  @media print {
+    .btn {
+      border: 1px solid var(--foreground);
+      background: none;
+    }
+    .label {
+      color: var(--foreground);
+      background: none;
+    }
+    .mark {
+      display: none;
+    }
+  }
 </style>
