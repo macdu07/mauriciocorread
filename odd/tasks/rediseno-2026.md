@@ -49,6 +49,7 @@ Entrega: `ask-on-risk`. Commits autorizados por Mauricio el 2026-12-23; push de 
 - Pull request 1 fusionado en `main` el 2026-12-24 (`f797dde`), a petición de Mauricio; ramas borradas.
 - Mauricio (2026-12-24): «eliminar elemento que no se usen en este nuevo sitio que se usaba en el aterior» y «borra IDEA.md, .impeccable y el script, conserva las notas». Las notas son los `.webp.json` con el origen de cada captura: se conservan las 36 vigentes y se borraron, avisado antes, cinco cuya imagen ya no existía. Siguen en el historial de Git.
 - Publicado el 2026-12-24: 36 rutas y 334 recursos correctos en producción. Después, a petición de Mauricio («sube la limpieza junto con el arreglo de la analítica»), la CSP autoriza el script de la analítica de Cloudflare.
+- 2026-12-24, Mauricio: «Pongamos una sombra al header, como este `box-shadow: 0 8px 8px -8px rgba(0, 0, 0, 0.1);` pero con el colo oscuro de la paleta de la marca» y «quiero que se vea al cargar el sitio». Reemplaza la línea al bajar, que en producción nunca se vio: el build fundía `animation` con `animation-timeline`.
 - Pendiente: Safari, Firefox y un teléfono real.
 
 Risk: item 5 (dependencias nuevas y CSP del despliegue)
