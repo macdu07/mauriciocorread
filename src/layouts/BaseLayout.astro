@@ -60,9 +60,14 @@ const langHref = locale === 'en' ? alternate.es : alternate.en;
     <meta name="twitter:card" content="summary_large_image" />
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
     <script is:inline>
-      // Único script del sitio: revela [data-reveal] una vez al entrar en pantalla.
-      // Si se edita, actualizar su hash en security-headers.conf.
+      // Único script del sitio. Si se edita, actualizar su hash en security-headers.conf.
       (function () {
+        // Al salir se cierra el menú: si no, «Atrás» devolvería la página con el menú abierto.
+        addEventListener('pagehide', function () {
+          var menu = document.getElementById('menu');
+          if (menu && menu.matches(':popover-open')) menu.hidePopover();
+        });
+        // Revela [data-reveal] una vez al entrar en pantalla.
         if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         document.documentElement.classList.add('motion');
         document.addEventListener('DOMContentLoaded', function () {

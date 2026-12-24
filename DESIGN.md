@@ -49,13 +49,14 @@ Geist para todo, peso 500 en titulares y 400 en lectura. Los titulares se cierra
 
 ## Movimiento
 
-Solo cinco gestos. Los cuatro primeros usan `--ease-soft`; los cuadros, lineal:
+Solo seis gestos. Usan `--ease-soft`, salvo el menú (`--ease-gentle`, que arranca despacio) y los cuadros (lineal):
 
 1. `data-reveal`: fundido con 14px de desplazamiento, una vez, al entrar en pantalla.
 2. Hover: la captura sube 6px, la flecha avanza 4px, los colores cambian en 0,3s.
 3. La portada del proyecto se transforma en la del caso con View Transitions nativas.
 4. La línea de la cabecera aparece al bajar.
 5. Portada de Inicio: cuadros claros que ascienden despacio detrás del texto (`Particles.astro`), en gunmetal al 9%. Es el único movimiento continuo del sitio y lleva un botón para pausarlo (WCAG 2.2.2).
+6. Menú móvil: se despliega bajo la cabecera en 0,6s y los enlaces entran uno tras otro. El icono se transforma en X. Al cerrar es más breve (0,4s).
 
 Con `prefers-reduced-motion` no hay ninguno. Sin JavaScript todo el contenido es visible.
 

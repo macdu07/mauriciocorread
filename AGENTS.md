@@ -79,7 +79,7 @@ src/
 ## Reglas de movimiento
 
 - Suave y escaso: solo los gestos descritos en `DESIGN.md`. No añadir librerías de animación.
-- Animar solo `transform`, `opacity` y color. El contenido es visible sin JS.
+- Animar solo `transform`, `opacity`, `clip-path`, trazos SVG y color. El contenido es visible sin JS.
 - Respetar siempre `prefers-reduced-motion`. Todo movimiento continuo debe poder pausarse.
 - Si cambia el script en línea de `BaseLayout.astro`, actualizar su hash en `security-headers.conf`.
 

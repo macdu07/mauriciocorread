@@ -84,6 +84,8 @@
   --radius-xl: 1.75rem;
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Para superficies grandes: arranca despacio, sin golpe. */
+  --ease-gentle: cubic-bezier(0.5, 0, 0.2, 1);
 }
 
 @layer base {
@@ -128,8 +130,10 @@
     background: var(--cm-orange);
     color: var(--cm-gunmetal);
   }
-  html:has(#menu:popover-open) {
-    overflow: hidden;
+  @media (max-width: 47.99rem) {
+    html:has(#menu:popover-open) {
+      overflow: hidden;
+    }
   }
 }
 

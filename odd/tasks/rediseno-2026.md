@@ -37,6 +37,7 @@ Entrega: `ask-on-risk`. Commits autorizados por Mauricio el 2026-12-23; push de 
 - Pull request 1 abierto el 2026-12-23. Después, a petición de Mauricio, «Sobre mí» suma una sección sobre su forma de trabajar con IA. Mauricio confirmó: «sí, Obrixor lo construí yo solo con IA, agrégalo». Sin confirmar y fuera del texto: si terminó el curso Generative AI Leader.
 - Imagen Docker probada en arm64: rutas, redirecciones, 404, caché, gzip y cabeceras correctos. Coolify despliega solo al actualizar `main`.
 - 2026-12-24, Mauricio: «quiero en el hero del homepage esta animacion en el fondo: https://codepen.io/Johnm__/pen/qZqgGJ». Adaptada a la paleta, solo CSS.
+- 2026-12-24, Mauricio: «quiero que el icono sea como el primero de aquí https://codepen.io/ainalem/pen/LJYRxz, y que cuando se abra el menu tenga una animacion suave, para que no se abra asi de golpe». La cabecera queda visible y un solo botón abre y cierra.
 - Pendiente: fusión y despliegue.
 
 Risk: item 5 (dependencias nuevas y CSP del despliegue)

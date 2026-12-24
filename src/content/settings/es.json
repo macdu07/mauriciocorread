@@ -26,10 +26,6 @@
     "lang": "en",
     "name": "English"
   },
-  "menuLabel": {
-    "open": "Abrir menú",
-    "close": "Cerrar menú"
-  },
   "a11y": {
     "home": "inicio",
     "navMain": "Principal",

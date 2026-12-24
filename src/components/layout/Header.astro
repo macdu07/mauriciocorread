@@ -1,5 +1,4 @@
 ---
-import Icon from '../ui/Icon.astro';
 import { buttonVariants } from '../ui/button';
 import type { Settings } from '@/i18n';
 
@@ -37,30 +36,32 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
       <a href={navCta.href} aria-current={current(navCta.href)} class={buttonVariants({ size: 'sm' })}>{navCta.label}</a>
     </div>
 
-    <!-- Popover nativo: Escape, foco de vuelta y aria-expanded sin JavaScript. -->
-    <button type="button" popovertarget="menu" class="-mr-3 grid size-12 place-items-center rounded-full md:hidden">
-      <span class="sr-only">{settings.menuLabel.open}</span>
-      <Icon name="menu" class="size-7" />
+    <!-- Popover nativo: Escape, foco de vuelta y estado expandido sin JavaScript.
+         Icono adaptado de «Flippin' burgers», de Mikael Ainalem
+         (https://codepen.io/ainalem/pen/LJYRxz), licencia MIT de los pens públicos. -->
+    <button type="button" popovertarget="menu" class="burger -mr-4 grid size-14 place-items-center overflow-clip rounded-full md:hidden">
+      <span class="sr-only">{settings.a11y.navMenu}</span>
+      <svg viewBox="0 0 100 100" class="size-14" aria-hidden="true" focusable="false">
+        <path d="m 30,33 h 40 c 0,0 9.044436,-0.654587 9.044436,-8.508902 0,-7.854315 -8.024349,-11.958003 -14.89975,-10.85914 -6.875401,1.098863 -13.637059,4.171617 -13.637059,16.368042 v 40" />
+        <path d="m 30,50 h 40" />
+        <path d="m 30,67 h 40 c 12.796276,0 15.357889,-11.717785 15.357889,-26.851538 0,-15.133752 -4.786586,-27.274118 -16.667516,-27.274118 -11.88093,0 -18.499247,6.994427 -18.435284,17.125656 l 0.252538,40" />
+      </svg>
     </button>
   </div>
 
   <div id="menu" popover class="menu md:hidden">
-    <div class="flex h-20 items-center justify-end">
-      <button type="button" popovertarget="menu" popovertargetaction="hide" class="-mr-3 grid size-12 place-items-center rounded-full">
-        <span class="sr-only">{settings.menuLabel.close}</span>
-        <Icon name="close" class="size-7" />
-      </button>
-    </div>
-    <nav aria-label={settings.a11y.navMenu} class="mt-6">
+    <nav aria-label={settings.a11y.navMenu} class="pt-6">
       <ul class="border-t">
-        {[...settings.nav, navCta].map((item) => (
-          <li class="border-b">
+        {[...settings.nav, navCta].map((item, i) => (
+          <li class="border-b" style={`--i:${i}`} data-menu-item>
             <a href={item.href} aria-current={current(item.href)} class="block py-5 text-heading font-medium">{item.label}</a>
           </li>
         ))}
       </ul>
     </nav>
-    <a href={langHref} hreflang={langSwitch.lang} lang={langSwitch.lang} class="link mt-8 inline-block py-2">{langSwitch.name}</a>
+    <p class="mt-8" style={`--i:${settings.nav.length + 1}`} data-menu-item>
+      <a href={langHref} hreflang={langSwitch.lang} lang={langSwitch.lang} class="link inline-block py-2">{langSwitch.name}</a>
+    </p>
   </div>
 </header>
 
@@ -71,29 +72,88 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
     background: currentColor;
     mask: url('/brand/m.svg') center / contain no-repeat;
   }
+  /* Cada trazo es una línea continua: solo se ve un tramo, que avanza hasta formar la X. */
+  .burger {
+    /* overflow-clip: al girar, la caja del SVG sobresaldría y ensancharía la página. */
+    -webkit-tap-highlight-color: transparent;
+  }
+  .burger svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linecap: round;
+    transition: transform 0.5s var(--ease-gentle);
+  }
+  .burger path {
+    transition: stroke-dashoffset 0.5s var(--ease-gentle);
+  }
+  .burger path:first-child {
+    stroke-dasharray: 40 139;
+  }
+  .burger path:last-child {
+    stroke-dasharray: 40 180;
+  }
+  .site-header:has(.menu:popover-open) .burger {
+    & svg {
+      transform: rotate(45deg);
+    }
+    & path:first-child {
+      stroke-dashoffset: -98px;
+    }
+    & path:last-child {
+      stroke-dashoffset: -138px;
+    }
+  }
+
+  /* El menú se despliega bajo la cabecera, que sigue visible con el mismo botón. */
   .menu {
     position: fixed;
-    inset: 0;
+    inset: 5rem 0 auto;
     width: 100%;
     max-width: none;
-    height: 100dvh;
+    height: calc(100dvh - 5rem);
     max-height: none;
-    padding-inline: clamp(1.25rem, 4vw, 3rem);
+    margin: 0;
+    padding: 0 clamp(1.25rem, 4vw, 3rem) 2rem;
     background: var(--background);
     color: var(--foreground);
     overflow-y: auto;
-    opacity: 0;
+    clip-path: inset(0 0 100%);
     transition:
-      opacity 0.3s var(--ease-soft),
-      display 0.3s allow-discrete,
-      overlay 0.3s allow-discrete;
+      clip-path 0.4s var(--ease-gentle),
+      display 0.4s allow-discrete,
+      overlay 0.4s allow-discrete;
+  }
+  .menu [data-menu-item] {
+    opacity: 0;
+    transform: translateY(1rem);
+    transition:
+      opacity 0.25s var(--ease-soft),
+      transform 0.25s var(--ease-soft);
   }
   .menu:popover-open {
-    opacity: 1;
+    clip-path: inset(0);
+    & [data-menu-item] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu:popover-open {
+      transition-duration: 0.6s;
+      & [data-menu-item] {
+        transition-duration: 0.7s;
+        transition-delay: calc(0.18s + var(--i) * 0.06s);
+      }
+    }
   }
   @starting-style {
     .menu:popover-open {
-      opacity: 0;
+      clip-path: inset(0 0 100%);
+      & [data-menu-item] {
+        opacity: 0;
+        transform: translateY(1rem);
+      }
     }
   }
   /* La línea inferior aparece al dejar el borde superior. Sin soporte, simplemente no está. */
