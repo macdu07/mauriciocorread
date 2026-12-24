@@ -10,19 +10,23 @@ Documentos rectores (leer antes de cambiar algo relevante):
 
 | Archivo | Contenido |
 |---|---|
-| `IDEA.md` | Idea completa: concepto "Carteles en movimiento", sistema visual y de movimiento, mapa del sitio, copy por sección, arquitectura, hoja de ruta por fases. |
+| `DESIGN.md` | Sistema de diseño vigente: color, tipografía, composición y movimiento. |
 | `PRODUCT.md` | Verdad de producto: usuarios, propósito, compromisos de marca, evidencia disponible. |
-| `DESIGN.md` | Sistema de diseño tal como está construido (se genera al cerrar cada fase visual). |
-| `.impeccable/` | Brief de superficie y contrato de dirección (solo desarrollo; nunca copiar a código servido). |
+| `odd/tasks/rediseno-2026.md` | Alcance, decisiones y estado del rediseño de diciembre de 2026. |
+| `IDEA.md` | Histórico: concepto «Carteles en movimiento» de la primera versión. No rige el diseño actual. |
+| `.impeccable/` | Histórico: brief y contrato visual de la primera versión. No rige el diseño actual. |
 
 ## Stack
 
 - **Astro 7** (salida estática) + **TypeScript**.
-- **CSS nativo con tokens** (`src/styles/tokens.css`); estilos con alcance en componentes `.astro`. Sin Tailwind ni framework de UI.
-- **GSAP 3** (ScrollTrigger, SplitText, Flip, CustomEase) + **Lenis** para el scroll suave.
-- Fuentes auto-alojadas en `public/fonts/`: Geist, Geist Mono y Archivo (peso 900 fijo, eje `wdth` 62–100). Todas con subconjunto latino.
+- **Tailwind CSS 4** con los tokens en `src/styles/global.css`.
+- **shadcn/ui** (`components.json`, React 19). En `.astro` los enlaces usan `buttonVariants(...)`. Un componente React solo se hidrata (`client:*`) si tiene estado real; hoy ninguno lo necesita.
+- Sin librerías de animación: CSS, un `IntersectionObserver` y View Transitions nativas.
+- Fuente auto-alojada en `public/fonts/`: Geist variable, subconjunto latino.
 - Gestor de paquetes: **pnpm** (no usar npm ni yarn; el único lockfile es `pnpm-lock.yaml`).
 - Deploy: **Coolify** con el `Dockerfile` del repo (build con pnpm → nginx sirviendo `dist/` en el puerto 80; config en `nginx.conf`).
+
+**Cuando llegue el formulario de contacto:** React Hook Form + Zod en una isla `client:visible` y un servicio aparte con Hono en Node. PostgreSQL + Drizzle solo si hay que guardar los mensajes; Better Auth, TanStack Query y Zustand solo si aparece un panel privado. No instalarlos antes.
 
 ## Comandos
 
@@ -39,44 +43,45 @@ pnpm check     # verificación de tipos de Astro
 src/
   content.config.ts      # colecciones + esquemas Zod
   content/               # TODO el contenido editable (por idioma)
-    pages/{es,en}/       # textos de cada sección
+    pages/{es,en}/       # textos de cada página
     projects/{es,en}/    # casos de estudio
     services/{es,en}/
-    settings/            # navegación, contacto, redes, SEO
+    settings/            # navegación, contacto, redes
   assets/                # imágenes procesadas por astro:assets
   components/
-    ui/                  # piezas reutilizables (Button, Stamp, Marquee, Cursor, Grain…)
-    sections/            # láminas del Inicio
-    layout/              # Header, Footer, Preloader, transiciones
+    ui/                  # Button (shadcn), ProjectCard, Facts, ArrowLink, Icon
+    sections/            # secciones del Inicio; Contact cierra casi todas las páginas
+    page/                # bloques de páginas interiores
+    case/                # caso de estudio
+    layout/              # Header, Footer
   layouts/
   pages/                 # rutas (es sin prefijo, en/ con prefijo)
-  scripts/motion/        # módulos de animación
-  styles/                # tokens, base, tipografía
+  styles/global.css      # Tailwind, tokens y movimiento
 ```
 
 ## Reglas de contenido (importantes)
 
 1. **Sin textos fijos en componentes.** Todo texto visible sale de las colecciones en `src/content/`. Las etiquetas menores de interfaz van en `src/i18n/`. Así se podrá conectar Strapi más adelante cambiando solo los *loaders* de `content.config.ts`, sin tocar componentes ni esquemas.
 2. **Nunca inventar** cifras, testimonios, clientes, resultados ni años de proyectos. Lo pendiente se marca y se le consulta a Mauricio.
-3. Mauricio **no aparece en fotos**.
+3. **Retrato:** el único permitido es `src/assets/mauricio-correa.webp` (aprobado por Mauricio el 23 de diciembre de 2026). No añadir otras fotos suyas.
 4. Voz: primera persona, cercana, profesional, directa y en español natural.
 5. Cada cambio de contenido se hace en **ES y EN**.
+6. Las herramientas y tecnologías se nombran **solo en «Sobre mí»**. El resto del sitio habla de resultados.
+7. Fuente de la trayectoria: `Docs/CV-Diseno-fuente/cv.html` en la carpeta de recursos externos.
 
 ## Reglas de marca y diseño
 
-- Paleta (no añadir colores fuera de ella; se permiten tonos intermedios en degradados): crema `#F8F3EA`, turquesa `#00AEAE`, naranja `#FF6B30`, gunmetal `#1D2730`, rojo `#EB3D40` (solo puntual).
-- **Contraste:** el texto de lectura y los botones sobre naranja o turquesa van en gunmetal. El crema sobre naranja o turquesa (~2.5:1) solo se usa en titulares-cartel decorativos que tengan un equivalente accesible.
-- Tipografía: Geist para todo; Archivo (display condensada) **solo** para titulares-cartel gigantes. Tipografía plana: sin 3D, extrusiones ni sombras volumétricas.
-- Excluidos: texturas desgastadas, pinceladas, líneas de velocidad, rayos decorativos, subrayados de pincel, texto con degradado, glassmorphism decorativo y emojis como iconos.
-- Evitar grandes superficies crema continuas; alternar fondos gunmetal, turquesa y naranja a sangre.
+- Paleta (no añadir colores fuera de ella): crema `#F8F3EA`, turquesa `#00AEAE`, naranja `#FF6B30`, gunmetal `#1D2730`, rojo `#EB3D40`. Usar siempre los tokens semánticos (`bg-card`, `text-muted-foreground`…), nunca valores sueltos.
+- **Un solo acento por pantalla:** naranja. El texto sobre naranja va en gunmetal.
+- Geist para todo. Sin mayúsculas sostenidas, monoespaciada decorativa ni antetítulos.
+- El detalle de cada decisión está en `DESIGN.md`.
 
 ## Reglas de movimiento
 
-- Animar solo `transform`, `opacity`, `clip-path` y `mask`. Única excepción aceptada: el ancho que respira de los titulares-cartel (`font-stretch`, ver «The Breathing Width Exception» en `DESIGN.md`). El contenido es visible sin JS; la animación se aplica encima.
-- Respetar siempre `prefers-reduced-motion`: sin Lenis, sin parallax ni pin; los revelados se cambian por fundidos cortos.
-- Usar los easings y duraciones de `tokens.css`; no inventar curvas sueltas.
-- Los efectos pesados (pin horizontal, cursor, imagen que sigue al cursor) solo se activan en escritorio y con puntero fino.
-- Limpiar ScrollTriggers y listeners al cambiar de página (View Transitions).
+- Suave y escaso: solo los cuatro gestos descritos en `DESIGN.md`. No añadir librerías de animación.
+- Animar solo `transform`, `opacity` y color. El contenido es visible sin JS.
+- Respetar siempre `prefers-reduced-motion`.
+- Si cambia el script en línea de `BaseLayout.astro`, actualizar su hash en `security-headers.conf`.
 
 ## Calidad mínima antes de dar algo por terminado
 
