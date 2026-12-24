@@ -41,6 +41,7 @@ Entrega: `ask-on-risk`. Commits autorizados por Mauricio el 2026-12-23; push de 
 - 2026-12-24, Mauricio: «con el selector d eidioma, me gustaria agregarle un icono y el del header, que sea uno o dos pixeles mas pequeño el texto». Icono de globo en cabecera, menú y pie; 14px en la cabecera.
 - 2026-12-24, Mauricio: «si le doy a la botón de volver atrás, no hace la animacion, y carga la pagina de proyectos or completo, podemos mejorar eso, y revisar bien eso en todo el sitio». Causa: el enlace abría el índice arriba del todo, con la tarjeta fuera de pantalla o aún invisible.
 - 2026-12-24, Mauricio: «me gustaria ambientar el sitio con imagenes, podemos hacer uso de ElevenLabs para generar las imagenes».
+- 2026-12-24, Mauricio: «sí, genera las cinco con ese estilo» (imágenes) y «ahora el favicon, el logo tiene un fondo y no deja padding al rededor, no me gusta eso». Favicon cuadrado, con la M al 62,5% del ancho.
 - Pendiente: fusión y despliegue.
 
 Risk: item 5 (dependencias nuevas y CSP del despliegue)
