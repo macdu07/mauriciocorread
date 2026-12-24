@@ -1,9 +1,9 @@
 ---
 title: "Daca Trader"
-order: 3
+order: 4
 featured: true
 year: 2024
-categories: ["Diseño Web", "UI/UX"]
+categories: ["Diseño web", "UI/UX"]
 stack: ["Diseño UI/UX", "Desarrollo web", "Animación"]
 summary: "Confianza B2B para importar motores desde China y Dubái."
 description: "Presencia digital para empresa especializada en importación de motores nuevos y usados desde China y Dubái. Diseño moderno que proyecta confianza y liderazgo B2B."

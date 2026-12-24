@@ -1,0 +1,23 @@
+---
+import ArrowLink from '../ui/ArrowLink.astro';
+import Facts from '../ui/Facts.astro';
+import type { getPage } from '@/i18n';
+
+type Page = Awaited<ReturnType<typeof getPage>>;
+interface Props {
+  career: NonNullable<Page['career']>;
+  facts: NonNullable<Page['aboutPage']>['facts'];
+}
+const { career, facts } = Astro.props;
+---
+
+<section class="shell pb-[clamp(5rem,3rem+7vw,9rem)]" aria-labelledby="trayectoria-titulo">
+  <div class="grid gap-x-12 gap-y-14 border-t pt-14 lg:grid-cols-12 lg:pt-20">
+    <div data-reveal class="lg:col-span-7">
+      <h2 id="trayectoria-titulo" class="max-w-[15ch] text-heading">{career.title}</h2>
+      <p class="mt-6 max-w-[48ch] text-lead text-muted-foreground">{career.body}</p>
+      <div class="mt-8"><ArrowLink href={career.link.href}>{career.link.label}</ArrowLink></div>
+    </div>
+    <div class="lg:col-span-5"><Facts facts={facts} /></div>
+  </div>
+</section>

@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  href: string;
+}
+const { href } = Astro.props;
+---
+
+<a href={href} class="group/link inline-flex items-center gap-2 py-1 font-medium">
+  <span class="link group-hover/link:decoration-current"><slot /></span>
+  <Icon name="arrow-right" class="size-5 transition-transform duration-500 ease-soft group-hover/link:translate-x-1" />
+</a>

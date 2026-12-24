@@ -1,6 +1,6 @@
 ---
 title: "Spartan Helmets"
-order: 4
+order: 5
 featured: true
 year: null
 categories: ["Web Design", "E-Commerce"]

@@ -1,0 +1,45 @@
+---
+import Icon from '../ui/Icon.astro';
+import NewTabHint from '../ui/NewTabHint.astro';
+import { whatsappHref, type getPage, type Settings } from '@/i18n';
+
+interface Props {
+  labels: NonNullable<Awaited<ReturnType<typeof getPage>>['contactPage']>;
+  settings: Settings;
+}
+const { labels: t, settings } = Astro.props;
+const { email, whatsappDisplay } = settings.contact;
+const channels = [
+  { label: t.whatsapp, value: whatsappDisplay, href: whatsappHref(settings), external: true },
+  ...(email ? [{ label: t.email, value: email, href: `mailto:${email}`, external: false }] : []),
+];
+---
+
+<div class="shell">
+  <ul class="border-b">
+    {channels.map((c) => (
+      <li data-reveal class="border-t">
+        <a href={c.href} {...(c.external && { target: '_blank', rel: 'noopener' })} class="group grid items-center gap-x-8 gap-y-1 py-7 md:grid-cols-[12rem_1fr_auto] lg:py-9">
+          <span class="text-muted-foreground">{c.label}</span>
+          <span class="text-[clamp(1.25rem,0.9rem+2vw,2.75rem)] leading-tight font-medium tracking-[-0.03em] break-words">{c.value}{c.external && <NewTabHint />}</span>
+          <Icon name="arrow-up-right" class="hidden size-8 transition-transform duration-700 ease-soft group-hover:translate-x-1 group-hover:-translate-y-1 md:block" />
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<div class="shell section grid gap-x-12 gap-y-14 lg:grid-cols-12">
+  <section data-reveal class="lg:col-span-7" aria-labelledby="brief-titulo">
+    <h2 id="brief-titulo" class="text-title font-medium">{t.briefTitle}</h2>
+    <ul class="mt-5 divide-y border-y">
+      {t.brief.map((item) => <li class="py-4 text-lead">{item}</li>)}
+    </ul>
+  </section>
+  <section data-reveal class="lg:col-span-4 lg:col-start-9" aria-labelledby="redes-titulo">
+    <h2 id="redes-titulo" class="text-title font-medium">{t.social}</h2>
+    <ul class="mt-4">
+      {settings.social.map((item) => <li><a href={item.href} target="_blank" rel="noopener" class="link inline-block py-2 text-lead">{item.label}<NewTabHint /></a></li>)}
+    </ul>
+  </section>
+</div>

@@ -1,9 +1,9 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import CaseStudy from '../../../components/case/CaseStudy.astro';
-import { fill, getPage, getProjects, getSettings, projectTone, type Locale } from '../../../i18n';
-import { caseJsonLd } from '../../../lib/jsonld';
-import { projectShareImage } from '../../../lib/share-image';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CaseStudy from '@/components/case/CaseStudy.astro';
+import { fill, getPage, getProjects, getSettings, type Locale } from '@/i18n';
+import { caseJsonLd } from '@/lib/jsonld';
+import { projectShareImage } from '@/lib/share-image';
 
 const LOCALE: Locale = 'en';
 
@@ -11,20 +11,19 @@ export async function getStaticPaths() {
   const projects = await getProjects('en');
   return projects.map((project, i) => ({
     params: { slug: project.slug },
-    props: { project, next: projects[(i + 1) % projects.length], total: projects.length },
+    props: { project, next: projects[(i + 1) % projects.length] },
   }));
 }
 
-const { project, next, total } = Astro.props;
+const { project, next } = Astro.props;
 const page = await getPage(LOCALE, 'case');
 const settings = await getSettings(LOCALE);
-const labels = page.case ?? {};
 const vars = { title: project.title, summary: project.summary, description: project.description };
 const meta = { title: fill(page.meta.title, vars), description: fill(page.meta.description, vars) };
 const image = await projectShareImage(project);
 const jsonLd = caseJsonLd(project, settings, LOCALE, Astro.site!, new URL(Astro.url.pathname, Astro.site), image);
 ---
 
-<BaseLayout title={meta.title} description={meta.description} alternate={{ es: `/proyectos/${project.slug}/`, en: `/en/projects/${project.slug}/` }} headerOnDark={projectTone(project.order) === 'gunmetal'} jsonLd={jsonLd} image={image}>
-  <CaseStudy project={project} next={next} total={total} labels={labels} settings={settings} locale={LOCALE} />
+<BaseLayout title={meta.title} description={meta.description} alternate={{ es: `/proyectos/${project.slug}/`, en: `/en/projects/${project.slug}/` }} jsonLd={jsonLd} image={image}>
+  <CaseStudy project={project} next={next} labels={page.case!} locale={LOCALE} />
 </BaseLayout>

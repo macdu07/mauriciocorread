@@ -1,123 +1,36 @@
 {
   "meta": {
-    "title": "Mauricio Correa — Diseño UI/UX, desarrollo web e IA aplicada",
-    "description": "Diseño y construyo sitios web que se entienden, se recuerdan y convierten, y los conecto con IA y automatización. Más de 10 años de experiencia."
-  },
-  "preloader": {
-    "edition": "Edición 2026"
+    "title": "Mauricio Correa — Diseñador UI/UX y desarrollador web",
+    "description": "Diseño y construyo sitios web, tiendas y aplicaciones que se entienden a la primera, y los conecto con IA y automatización. Más de 14 años en diseño digital."
   },
   "hero": {
-    "nameLines": [
-      "Mauricio",
-      "Correa"
-    ],
-    "title": "Transformo ideas en experiencias digitales.",
-    "lead": "Diseño y construyo sitios web que se entienden, se recuerdan y convierten. Y los conecto con IA y automatización para que tu negocio trabaje mejor, incluso cuando no estás.",
+    "title": "Diseño y construyo sitios web que tu cliente entiende a la primera.",
+    "lead": "Soy Mauricio Correa, diseñador UI/UX y desarrollador web. Me encargo del proyecto completo: la interfaz, el código y las automatizaciones que le quitan trabajo repetitivo a tu negocio.",
     "primaryCta": {
       "label": "Ver proyectos",
       "href": "/proyectos/"
     },
-    "secondaryCta": {
-      "label": "Hablemos",
-      "href": "#contacto"
-    },
-    "stat": {
-      "value": "+10 años",
-      "label": "creando soluciones digitales para marcas y empresas."
-    },
-    "stamp": "UI/UX · Web · IA · Marca · +10 años · ",
-    "scrollHint": "Desliza para entrar",
-    "screens": [
-      {
-        "image": "../../../assets/projects/encanto-amatista/cover.webp",
-        "alt": "Página principal de Encanto Amatista",
-        "name": "Encanto Amatista"
-      },
-      {
-        "image": "../../../assets/projects/autovenz/cover.webp",
-        "alt": "Página principal de AutoVenz",
-        "name": "AutoVenz"
-      },
-      {
-        "image": "../../../assets/projects/chanell-clean-co/cover.webp",
-        "alt": "Página principal de Chanell Clean Co",
-        "name": "Chanell Clean Co"
-      }
-    ]
-  },
-  "manifesto": {
-    "folio": "Mirada",
-    "statement": "Diseñar es decidir qué merece ser visto.",
-    "highlight": "merece ser visto.",
-    "body": "Cada proyecto empieza con una pregunta simple: ¿qué necesita entender tu cliente en los primeros segundos? Desde ahí ordeno, diseño, construyo y automatizo lo que haga falta."
-  },
-  "marquee": [
-    "Diseño",
-    "Código",
-    "IA",
-    "Automatización",
-    "Marca"
-  ],
-  "contact": {
-    "folio": "Tu proyecto",
-    "display": "Hablemos",
-    "title": "¿Tienes un proyecto en mente?",
-    "body": "Cuéntame qué quieres lograr. Encontramos juntos la forma más clara de llevarlo a la web y de quitarte de encima el trabajo repetitivo.",
-    "ticket": [
-      {
-        "label": "Pasajero",
-        "value": "Tu marca"
-      },
-      {
-        "label": "Destino",
-        "value": "Tu próximo nivel"
-      },
-      {
-        "label": "Salida",
-        "value": "Hoy"
-      },
-      {
-        "label": "Puerta",
-        "value": "WhatsApp"
-      }
-    ],
     "whatsappLabel": "Escríbeme por WhatsApp",
-    "emailLabel": "Enviar email",
-    "copyLabel": "Copiar",
-    "copiedLabel": "Copiado"
+    "portraitAlt": "Retrato en blanco y negro de Mauricio Correa"
   },
   "work": {
-    "folio": "Trabajo seleccionado",
-    "title": "El trabajo habla primero.",
-    "lead": "Cada caso conecta el reto del negocio, las decisiones de diseño y el sitio real funcionando. Sin pasos ocultos.",
-    "viewCase": "Ver caso",
-    "visitSite": "Visitar sitio",
-    "dragHint": "Desliza"
-  },
-  "archive": {
-    "folio": "Archivo",
-    "title": "Más proyectos",
-    "lead": "Una selección adicional de interfaces, tiendas y experiencias digitales.",
-    "openCase": "Abrir caso",
+    "title": "Proyectos seleccionados",
+    "lead": "Sitios, tiendas en línea y una plataforma de gestión. Todos están publicados y se pueden visitar.",
     "all": {
       "label": "Ver todos los proyectos",
       "href": "/proyectos/"
     }
   },
   "capabilities": {
-    "folio": "Capacidades",
-    "title": "Una idea. Cuatro formas de hacerla funcionar.",
-    "lead": "Diseño, desarrollo, IA y marca conectados para que tu idea se vea bien, funcione mejor y trabaje por ti desde el primer día.",
-    "receives": "Lo que recibes",
+    "title": "En qué te puedo ayudar",
+    "lead": "Puedo llevar el proyecto completo o solo la parte que necesites.",
     "link": {
       "label": "Ver servicios en detalle",
       "href": "/servicios/"
-    },
-    "stamp": "Diseño · Código · IA · Marca · "
+    }
   },
   "process": {
-    "folio": "Recorrido",
-    "title": "Del primer boceto al sitio publicado.",
+    "title": "Cómo trabajo",
     "steps": [
       {
         "title": "Descubrir",
@@ -129,76 +42,26 @@
       },
       {
         "title": "Construir",
-        "body": "Desarrollo rápido, responsive y fácil de administrar, con la tecnología que mejor encaja en tu proyecto."
+        "body": "Desarrollo rápido y fácil de administrar, con la tecnología que mejor encaja en tu proyecto."
       },
       {
         "title": "Lanzar",
-        "body": "Publicación, pruebas finales y acompañamiento para que tu sitio y tus automatizaciones sigan creciendo."
+        "body": "Pruebas finales, publicación y acompañamiento para que tu sitio siga creciendo."
       }
     ]
   },
-  "stats": {
-    "folio": "Cifras",
-    "items": [
-      {
-        "value": 10,
-        "prefix": "+",
-        "label": "años diseñando y desarrollando para la web."
-      },
-      {
-        "value": 9,
-        "label": "proyectos publicados en este portafolio."
-      },
-      {
-        "value": 4,
-        "label": "capacidades conectadas: diseño, desarrollo, IA y marca."
-      }
-    ]
-  },
-  "about": {
-    "folio": "Sobre mí",
-    "title": "Hola, soy Mauricio Correa.",
-    "body": [
-      "Diseñador gráfico y web con más de una década transformando ideas en experiencias digitales que se ven bien y funcionan mejor.",
-      "Hoy sumo inteligencia artificial y automatización a ese oficio: tu marca cuenta su historia con claridad y tu web trabaja por ti, con menos tareas manuales y más tiempo para lo importante."
-    ],
-    "principles": [
-      {
-        "title": "Innovación creativa",
-        "body": "Ideas originales y la tecnología adecuada, IA incluida, para que tu marca destaque."
-      },
-      {
-        "title": "Experiencia del usuario",
-        "body": "Diseño web intuitivo y fácil de usar para una navegación fluida."
-      },
-      {
-        "title": "Personalización única",
-        "body": "Soluciones que reflejan la identidad y valores de cada cliente."
-      },
-      {
-        "title": "Calidad y detalle",
-        "body": "Atención meticulosa a cada detalle para un resultado impecable."
-      }
-    ],
-    "toolsTitle": "Guía de oficios",
-    "tools": [
-      "UI/UX",
-      "Diseño web",
-      "Desarrollo web",
-      "E-commerce",
-      "IA aplicada",
-      "Automatización",
-      "Identidad corporativa",
-      "Diseño gráfico"
-    ],
+  "career": {
+    "title": "De la gráfica a la web",
+    "body": "Empecé en el diseño gráfico y de producto, dirigí un equipo de diseño y desarrollo, y hoy trabajo de forma independiente con marcas de Colombia y Estados Unidos.",
     "link": {
-      "label": "Conoce más",
+      "label": "Conocer mi trayectoria",
       "href": "/sobre-mi/"
-    },
-    "cards": {
-      "palette": "Marca",
-      "type": "Tipografía",
-      "code": "Código"
     }
+  },
+  "contact": {
+    "title": "¿Tienes un proyecto en mente?",
+    "body": "Cuéntame qué hace tu negocio y qué quieres lograr. Con eso podemos empezar.",
+    "whatsappLabel": "Escríbeme por WhatsApp",
+    "emailLabel": "Enviar un correo"
   }
 }

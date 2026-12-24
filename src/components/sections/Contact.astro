@@ -1,0 +1,23 @@
+---
+import { buttonVariants } from '../ui/button';
+import NewTabHint from '../ui/NewTabHint.astro';
+import { getPage, getSettings, toLocale, whatsappHref } from '@/i18n';
+
+const locale = toLocale(Astro.currentLocale);
+const settings = await getSettings(locale);
+const contact = (await getPage(locale, 'home')).contact!;
+const { email } = settings.contact;
+---
+
+<section class="shell" aria-labelledby="contacto-titulo">
+  <div data-reveal data-surface="accent" class="rounded-xl bg-accent px-6 py-14 text-accent-foreground sm:px-12 sm:py-20 lg:px-16 lg:py-24">
+    <h2 id="contacto-titulo" class="max-w-[16ch] text-display">{contact.title}</h2>
+    <div class="mt-10 flex flex-wrap items-end justify-between gap-8 lg:mt-16">
+      <p class="max-w-[38ch] text-lead">{contact.body}</p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href={whatsappHref(settings)} target="_blank" rel="noopener" class={buttonVariants()}>{contact.whatsappLabel}<NewTabHint /></a>
+        {email && <a href={`mailto:${email}`} class="link py-2 font-medium">{contact.emailLabel}</a>}
+      </div>
+    </div>
+  </div>
+</section>

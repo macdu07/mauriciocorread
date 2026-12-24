@@ -1,10 +1,11 @@
 {
   "meta": {
     "title": "Contact — Mauricio Correa, UI/UX design and web development",
-    "description": "Tell me about your project: message me on WhatsApp or social media and let's talk about your website, store, automations or identity."
+    "description": "Tell me about your project on WhatsApp or by email: a new website, a store, automations or your identity."
   },
   "contactPage": {
-    "channelsTitle": "Where to find me",
+    "title": "Let's talk about your project.",
+    "lead": "Message me on WhatsApp or by email. Every message comes straight to me.",
     "whatsapp": "WhatsApp",
     "email": "Email",
     "social": "Social",

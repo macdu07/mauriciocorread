@@ -1,12 +1,13 @@
 {
   "meta": {
     "title": "Contacto — Mauricio Correa, diseño UI/UX y desarrollo web",
-    "description": "Cuéntame tu proyecto: escríbeme por WhatsApp o por redes y conversemos sobre tu web, tu tienda, tus automatizaciones o tu identidad."
+    "description": "Cuéntame tu proyecto por WhatsApp o por correo: una web nueva, una tienda, automatizaciones o tu identidad."
   },
   "contactPage": {
-    "channelsTitle": "Dónde encontrarme",
+    "title": "Hablemos de tu proyecto.",
+    "lead": "Escríbeme por WhatsApp o por correo. Recibo cada mensaje directamente.",
     "whatsapp": "WhatsApp",
-    "email": "Email",
+    "email": "Correo",
     "social": "Redes",
     "briefTitle": "Para avanzar más rápido, cuéntame:",
     "brief": [

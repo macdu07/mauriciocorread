@@ -1,15 +1,14 @@
 {
   "meta": {
     "title": "Página no encontrada — Mauricio Correa",
-    "description": "Esta página se perdió en la transmisión."
+    "description": "Esta página no existe o cambió de dirección."
   },
   "notFound": {
-    "display": "404",
-    "title": "Señal perdida",
-    "body": "Esta página se perdió en la transmisión. Puede que el enlace haya cambiado o que ya no exista.",
+    "title": "Esta página no existe.",
+    "body": "Puede que el enlace haya cambiado o que la dirección tenga un error.",
     "home": "Volver al inicio",
     "projects": "Ver proyectos",
-    "alt": "Signal lost — this page got lost in transmission.",
+    "alt": "This page doesn’t exist. The link may have changed.",
     "altHome": "Back to home"
   }
 }

@@ -1,9 +1,9 @@
 ---
 title: "X Sports Helmets"
-order: 6
+order: 13
 featured: false
 year: null
-categories: ["Diseño Web", "E-Commerce"]
+categories: ["Diseño web", "E-commerce"]
 stack: ["Diseño UI/UX", "E-commerce", "Rendimiento"]
 summary: "Protección accesible para el piloto cotidiano."
 description: "Tienda online para una marca de cascos que se posiciona como opción accesible sin perder percepción de calidad."

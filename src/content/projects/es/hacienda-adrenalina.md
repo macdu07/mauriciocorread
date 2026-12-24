@@ -1,9 +1,9 @@
 ---
 title: "Hacienda Adrenalina"
-order: 8
+order: 7
 featured: false
 year: null
-categories: ["Diseño Web", "Turismo"]
+categories: ["Diseño web", "Turismo"]
 stack: ["Diseño UI/UX", "Desarrollo web", "Sitio bilingüe"]
 summary: "Glamping y aventura en la montaña, listos para reservar por WhatsApp."
 description: "Sitio web bilingüe para una finca ecoturística en Santa Bárbara, Antioquia, con glamping, alojamiento y experiencias de aventura."

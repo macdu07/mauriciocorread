@@ -1,6 +1,6 @@
 {
   "siteName": "Mauricio Correa",
-  "role": "Diseño UI/UX · Desarrollo web · IA",
+  "role": "Diseñador UI/UX y desarrollador web",
   "skipLink": "Saltar al contenido",
   "nav": [
     {
@@ -14,15 +14,11 @@
     {
       "label": "Sobre mí",
       "href": "/sobre-mi/"
-    },
-    {
-      "label": "Contacto",
-      "href": "/contacto/"
     }
   ],
   "navCta": {
-    "label": "Hablemos",
-    "href": "/#contacto"
+    "label": "Contacto",
+    "href": "/contacto/"
   },
   "langSwitch": {
     "label": "EN",
@@ -61,8 +57,8 @@
     }
   ],
   "footer": {
-    "closing": "Cada diseño cuenta una historia. ¿Cuál es la tuya?",
     "copyright": "© 2026 Mauricio Correa",
     "backToTop": "Volver arriba"
-  }
+  },
+  "location": "Medellín, Colombia"
 }

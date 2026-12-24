@@ -1,13 +1,24 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import ProjectsIndex from '../../components/case/ProjectsIndex.astro';
-import { getPage, getProjects, toLocale } from '../../i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageIntro from '@/components/page/PageIntro.astro';
+import Contact from '@/components/sections/Contact.astro';
+import ProjectCard from '@/components/ui/ProjectCard.astro';
+import { getPage, getProjects, toLocale } from '@/i18n';
 
 const locale = toLocale(Astro.currentLocale);
 const page = await getPage(locale, 'projects');
 const projects = await getProjects(locale);
+const t = page.index!;
 ---
 
-<BaseLayout title={page.meta.title} description={page.meta.description} alternate={{ es: '/proyectos/', en: '/en/projects/' }} headerOnDark>
-  {page.index && <ProjectsIndex labels={page.index} projects={projects} locale={locale} />}
+<BaseLayout title={page.meta.title} description={page.meta.description} alternate={{ es: '/proyectos/', en: '/en/projects/' }}>
+  <PageIntro title={t.title} lead={t.lead} />
+  <div class="shell grid gap-x-8 gap-y-16 pb-[clamp(5rem,3rem+7vw,9rem)] md:grid-cols-2 lg:gap-y-20">
+    {projects.map((project, i) => (
+      <div class:list={[i === 0 && 'md:col-span-2']}>
+        <ProjectCard project={project} locale={locale} size={i === 0 ? 'wide' : 'default'} heading="h2" />
+      </div>
+    ))}
+  </div>
+  <Contact />
 </BaseLayout>

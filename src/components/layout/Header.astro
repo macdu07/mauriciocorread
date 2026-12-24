@@ -1,210 +1,115 @@
 ---
-import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
-import type { getSettings } from '../../i18n';
+import { buttonVariants } from '../ui/button';
+import type { Settings } from '@/i18n';
 
 interface Props {
-  settings: Awaited<ReturnType<typeof getSettings>>;
+  settings: Settings;
   homeHref: string;
-  langHref?: string;
-  onDark?: boolean;
+  langHref: string;
 }
-const { settings, homeHref, langHref = settings.langSwitch.href, onDark = false } = Astro.props;
+const { settings, homeHref, langHref } = Astro.props;
+const { langSwitch, navCta } = settings;
+const path = Astro.url.pathname;
+const current = (href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
 ---
 
-<header class:list={["header", onDark && "header--on-dark"]} data-header>
-  <a class="header__brand" href={homeHref} aria-label={`${settings.siteName}, ${settings.a11y.home}`}>
-    <span class="header__logo" aria-hidden="true"></span>
-    <span class="header__name">{settings.siteName}</span>
-  </a>
-
-  <nav class="header__nav" aria-label={settings.a11y.navMain}>
-    <ul role="list">
-      {settings.nav.map((item) => (
-        <li><a href={item.href} data-cursor-hover>{item.label}</a></li>
-      ))}
-    </ul>
-  </nav>
-
-  <div class="header__actions">
-    <a class="header__lang" href={langHref} hreflang={settings.langSwitch.lang} lang={settings.langSwitch.lang}>
-      {settings.langSwitch.label}<span class="visually-hidden"> {settings.langSwitch.name}</span>
+<header class="site-header sticky top-0 z-50 bg-background">
+  <div class="shell flex h-20 items-center justify-between gap-6">
+    <a href={homeHref} class="inline-flex items-center gap-3 text-lg font-semibold tracking-tight" aria-label={`${settings.siteName}, ${settings.a11y.home}`}>
+      <span class="mark" aria-hidden="true"></span>
+      {settings.siteName}
     </a>
-    <Button href={settings.navCta.href} variant="orange" class="header__cta">{settings.navCta.label}</Button>
-    <button class="header__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
-      <span class="visually-hidden" data-menu-label data-open={settings.menuLabel.open} data-close={settings.menuLabel.close}>{settings.menuLabel.open}</span>
-      <Icon name="menu" size="1.5rem" class="header__icon-menu" />
-      <Icon name="close" size="1.5rem" class="header__icon-close" />
+
+    <div class="hidden items-center gap-9 md:flex">
+      <nav aria-label={settings.a11y.navMain}>
+        <ul class="flex gap-8">
+          {settings.nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={current(item.href)} class="py-2 text-base text-muted-foreground transition-colors duration-300 hover:text-foreground aria-[current]:text-foreground">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <a href={langHref} hreflang={langSwitch.lang} lang={langSwitch.lang} class="py-2 text-base text-muted-foreground transition-colors duration-300 hover:text-foreground">
+        {langSwitch.label}<span class="sr-only"> {langSwitch.name}</span>
+      </a>
+      <a href={navCta.href} aria-current={current(navCta.href)} class={buttonVariants({ size: 'sm' })}>{navCta.label}</a>
+    </div>
+
+    <!-- Popover nativo: Escape, foco de vuelta y aria-expanded sin JavaScript. -->
+    <button type="button" popovertarget="menu" class="-mr-3 grid size-12 place-items-center rounded-full md:hidden">
+      <span class="sr-only">{settings.menuLabel.open}</span>
+      <Icon name="menu" class="size-7" />
     </button>
   </div>
 
-  <div class="menu grain" id="menu" data-surface="orange" data-menu hidden>
-    <nav aria-label={settings.a11y.navMenu}>
-      <ul role="list">
-        {settings.nav.map((item) => (
-          <li><a class="poster menu__link" href={item.href}>{item.label}</a></li>
+  <div id="menu" popover class="menu md:hidden">
+    <div class="flex h-20 items-center justify-end">
+      <button type="button" popovertarget="menu" popovertargetaction="hide" class="-mr-3 grid size-12 place-items-center rounded-full">
+        <span class="sr-only">{settings.menuLabel.close}</span>
+        <Icon name="close" class="size-7" />
+      </button>
+    </div>
+    <nav aria-label={settings.a11y.navMenu} class="mt-6">
+      <ul class="border-t">
+        {[...settings.nav, navCta].map((item) => (
+          <li class="border-b">
+            <a href={item.href} aria-current={current(item.href)} class="block py-5 text-heading font-medium">{item.label}</a>
+          </li>
         ))}
       </ul>
     </nav>
-    <p class="menu__foot">
-      <a class="menu__lang" href={langHref} hreflang={settings.langSwitch.lang} lang={settings.langSwitch.lang}>{settings.langSwitch.label}<span class="visually-hidden"> {settings.langSwitch.name}</span></a>
-      <span>{settings.role}</span>
-    </p>
+    <a href={langHref} hreflang={langSwitch.lang} lang={langSwitch.lang} class="link mt-8 inline-block py-2">{langSwitch.name}</a>
   </div>
 </header>
 
 <style>
-  .header {
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 100;
-    height: var(--header-h);
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: var(--space-m);
-    padding-inline: var(--gutter);
-    color: var(--cm-gunmetal);
-    transition:
-      transform var(--dur-m) var(--ease-out),
-      background-color var(--dur-s) var(--ease-soft),
-      color var(--dur-s) var(--ease-soft);
-  }
-  .header--on-dark:not(:global(.is-solid)) {
-    color: var(--cm-cream);
-  }
-  .header--on-dark:not(:global(.is-solid)) .header__menu {
-    background: var(--cm-cream);
-    color: var(--cm-gunmetal);
-  }
-  :global(.header.is-solid) {
-    background: color-mix(in oklab, var(--cm-cream) 94%, transparent);
-    box-shadow: 0 1px 0 rgb(29 39 48 / 0.12);
-  }
-  :global(.header.is-hidden) {
-    transform: translateY(-110%);
-  }
-  .header__brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.7rem;
-    text-decoration: none;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    justify-self: start;
-  }
-  .header__logo {
-    width: 2.1rem;
+  .mark {
+    width: 1.75rem;
     aspect-ratio: 880 / 695;
     background: currentColor;
     mask: url('/brand/m.svg') center / contain no-repeat;
   }
-  .header__nav ul {
-    display: flex;
-    gap: clamp(1rem, 2.4vw, 2.4rem);
-  }
-  .header__nav a {
-    text-decoration: none;
-    font-weight: 500;
-    font-size: var(--step--1);
-    background: linear-gradient(currentColor, currentColor) left bottom / 0 1.5px no-repeat;
-    padding-bottom: 2px;
-    transition: background-size var(--dur-s) var(--ease-out);
-  }
-  .header__nav a:hover {
-    background-size: 100% 1.5px;
-  }
-  .header__actions {
-    justify-self: end;
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-  }
-  .header__lang {
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-decoration: none;
-    padding: 0.45rem 0.55rem;
-    border-radius: var(--radius-s);
-    box-shadow: inset 0 0 0 1px currentColor;
-  }
-  .header :global(.header__cta) {
-    min-height: 2.6rem;
-    font-size: var(--step--1);
-    padding-left: 1rem;
-  }
-  .header :global(.header__cta .btn__icon) {
-    width: 1.6rem;
-    height: 1.6rem;
-  }
-  .header__menu :global(.header__icon-close),
-  .header__menu[aria-expanded='true'] :global(.header__icon-menu) {
-    display: none;
-  }
-  .header__menu[aria-expanded='true'] :global(.header__icon-close) {
-    display: block;
-  }
-  .header__menu {
-    display: none;
-    width: 2.75rem;
-    height: 2.75rem;
-    place-items: center;
-    border-radius: var(--radius-s);
-    background: var(--cm-gunmetal);
-    color: var(--cm-cream);
-    position: relative;
-    z-index: 2;
-  }
   .menu {
     position: fixed;
     inset: 0;
-    z-index: 1;
-    display: grid;
-    align-content: space-between;
-    padding: calc(var(--header-h) + var(--space-l)) var(--gutter) var(--space-l);
-    clip-path: inset(0 0 0 0);
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+    background: var(--background);
+    color: var(--foreground);
+    overflow-y: auto;
+    opacity: 0;
+    transition:
+      opacity 0.3s var(--ease-soft),
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
   }
-  .menu[hidden] {
-    display: none;
+  .menu:popover-open {
+    opacity: 1;
   }
-  .menu ul {
-    display: grid;
-    gap: 0.4rem;
-  }
-  .menu__link {
-    font-size: clamp(3.6rem, 17vw, 7rem);
-    text-decoration: none;
-    display: inline-block;
-  }
-  .menu__foot {
-    display: flex;
-    justify-content: space-between;
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-  /* Mismo chip que el selector del header: objetivo táctil de 24 px o más */
-  .menu__lang {
-    font-weight: 600;
-    text-decoration: none;
-    padding: 0.45rem 0.55rem;
-    border-radius: var(--radius-s);
-    box-shadow: inset 0 0 0 1px currentColor;
-  }
-  @media (max-width: 860px) {
-    .header {
-      grid-template-columns: 1fr auto;
+  @starting-style {
+    .menu:popover-open {
+      opacity: 0;
     }
-    .header__nav,
-    .header__lang,
-    .header :global(.header__cta) {
-      display: none;
+  }
+  /* La línea inferior aparece al dejar el borde superior. Sin soporte, simplemente no está. */
+  @supports (animation-timeline: scroll()) {
+    .site-header {
+      animation: header-line linear both;
+      animation-timeline: scroll();
+      animation-range: 0 5rem;
     }
-    .header__menu {
-      display: grid;
+  }
+  @keyframes header-line {
+    from {
+      box-shadow: 0 1px 0 transparent;
+    }
+    to {
+      box-shadow: 0 1px 0 var(--border);
     }
   }
 </style>

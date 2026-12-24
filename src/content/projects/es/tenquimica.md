@@ -3,7 +3,7 @@ title: "TEN QUIMICA"
 order: 12
 featured: false
 year: null
-categories: ["Diseño Web", "Construcción"]
+categories: ["Diseño web", "Construcción"]
 stack: ["Diseño UI/UX", "Desarrollo web", "Catálogo de productos"]
 summary: "Química para la construcción, con un catálogo técnico listo para especificar."
 description: "Sitio para una marca de aditivos, impermeabilizantes y protección para concreto, con catálogo por línea y documentación técnica por producto."

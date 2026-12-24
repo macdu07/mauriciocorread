@@ -1,7 +1,7 @@
 ---
 title: "Chanell Clean Co"
-order: 5
-featured: true
+order: 6
+featured: false
 year: null
 categories: ["Web Design", "Local Services"]
 stack: ["UI/UX Design", "Web Development", "Local SEO"]

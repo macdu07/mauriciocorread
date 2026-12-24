@@ -1,9 +1,9 @@
 ---
 title: "TDB Uniforms"
-order: 7
+order: 11
 featured: false
 year: null
-categories: ["Diseño Web", "E-Commerce"]
+categories: ["Diseño web", "E-commerce"]
 stack: ["Diseño UI/UX", "E-commerce", "Desarrollo web"]
 summary: "Un catálogo claro y una compra sin fricciones."
 description: "Plataforma e-commerce completa centrada en la usabilidad, el rendimiento y la facilidad para explorar el catálogo."

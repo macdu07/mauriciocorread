@@ -1,19 +1,136 @@
 {
   "meta": {
     "title": "Sobre Mauricio Correa — Diseñador UI/UX y desarrollador web",
-    "description": "Diseñador gráfico y web con más de una década conectando identidad de marca, diseño de interfaces, desarrollo web y, hoy, inteligencia artificial."
+    "description": "Más de 14 años en diseño digital, más de 6 en desarrollo web y más de 60 sitios entregados. Conoce la trayectoria y las herramientas de Mauricio Correa."
   },
   "aboutPage": {
-    "title": "Sobre mí",
-    "lead": "Diseñador gráfico y web. Más de una década conectando identidad, interfaz y código. Hoy, también inteligencia artificial.",
-    "storyTitle": "De la gráfica a la web",
+    "title": "Diseño la interfaz y también la construyo.",
+    "lead": "Soy diseñador UI/UX y desarrollador web en Medellín, Colombia. Cubro el ciclo completo de un proyecto, así la idea llega al sitio publicado sin perderse entre equipos.",
     "story": [
-      "Empecé en el diseño gráfico y con los años llevé ese oficio a la web: la misma atención a la identidad, la jerarquía y el detalle, ahora aplicada a interfaces que la gente usa todos los días.",
-      "Trabajé como desarrollador web en Naikka, donde construí tiendas en línea para marcas de equipamiento para motociclistas, y hoy trabajo de forma independiente con marcas en Colombia y Estados Unidos.",
-      "Hoy diseño la experiencia, la construyo con la tecnología que mejor encaja en cada proyecto y le sumo IA y automatización, para que tu web no solo se vea bien: también trabaje por tu negocio."
+      "Empecé en 2011 en el diseño gráfico y de producto. De ahí conservo la atención a la identidad, la jerarquía y el detalle, ahora aplicada a interfaces que la gente usa todos los días.",
+      "Desde 2019 me dedico a la web: primero como director de diseño y desarrollo en una agencia, después como desarrollador y hoy de forma independiente. A ese oficio le sumo automatización e inteligencia artificial cuando le ahorran trabajo al negocio."
     ],
-    "storyFolio": "Historia",
-    "storyFrom": "Gráfica",
-    "storyTo": "Web"
+    "facts": [
+      {
+        "value": "+14",
+        "label": "años en diseño digital"
+      },
+      {
+        "value": "+6",
+        "label": "años en desarrollo web"
+      },
+      {
+        "value": "+60",
+        "label": "sitios, tiendas y landing pages entregados"
+      }
+    ],
+    "experienceTitle": "Trayectoria",
+    "experience": [
+      {
+        "period": "2026 – hoy",
+        "role": "Diseñador y desarrollador independiente",
+        "company": "",
+        "body": "Diseño, desarrollo y automatización para marcas de Colombia y Estados Unidos. También diseñé y desarrollé Obrixor, una plataforma de gestión para empresas de impermeabilización."
+      },
+      {
+        "period": "2025 – 2026",
+        "role": "Desarrollador web",
+        "company": "Naikka S.A.S.",
+        "body": "Diseñé y desarrollé cuatro sitios corporativos y tiendas en línea (Spartan Helmets, X Sports, Kontrol y NIU Colombia) y cerca de 10 landing pages para campañas de AKT."
+      },
+      {
+        "period": "2019 – 2025",
+        "role": "Director de diseño y desarrollo tecnológico",
+        "company": "RMD Agencia",
+        "body": "Lideré más de 50 sitios y plataformas con un equipo de seis personas: cuatro diseñadoras gráficas y dos desarrolladores web. Implementé automatizaciones de email, WhatsApp y chatbots."
+      },
+      {
+        "period": "2011 – 2019",
+        "role": "Diseñador gráfico y de producto",
+        "company": "Gaveta, Arteiko’s e Intermarcas",
+        "body": "Estampación para prendas de vestir, uniformes deportivos para empresas como Colanta y Comfama, calzado deportivo y piezas para las campañas de Universal Street."
+      }
+    ],
+    "skillsTitle": "Herramientas",
+    "skills": [
+      {
+        "name": "Diseño",
+        "items": [
+          "Figma",
+          "Photoshop",
+          "Illustrator",
+          "Affinity Designer"
+        ]
+      },
+      {
+        "name": "Desarrollo web",
+        "items": [
+          "HTML",
+          "CSS",
+          "Sass",
+          "Tailwind CSS",
+          "JavaScript",
+          "TypeScript",
+          "PHP",
+          "WordPress",
+          "Bricks Builder",
+          "ACF",
+          "WooCommerce",
+          "Divi"
+        ]
+      },
+      {
+        "name": "Aplicaciones y datos",
+        "items": [
+          "Supabase",
+          "PostgreSQL",
+          "Capacitor",
+          "Tauri"
+        ]
+      },
+      {
+        "name": "Automatización e IA",
+        "items": [
+          "n8n",
+          "Make",
+          "OpenAI API",
+          "Claude Code",
+          "Codex",
+          "Gemini",
+          "MCP"
+        ]
+      },
+      {
+        "name": "Infraestructura",
+        "items": [
+          "Linux",
+          "VPS",
+          "Git"
+        ]
+      }
+    ],
+    "educationTitle": "Formación",
+    "education": [
+      {
+        "title": "Diseño Gráfico Digital",
+        "place": "Corporación Universitaria Remington, 2009 – 2011"
+      },
+      {
+        "title": "Diseño de interfaces para sitios web y aplicaciones",
+        "place": "Domestika"
+      },
+      {
+        "title": "Desarrollo web responsive con HTML y CSS",
+        "place": "Domestika"
+      },
+      {
+        "title": "Diseño Web Profesional",
+        "place": "Udemy"
+      },
+      {
+        "title": "HTML, CSS y Semántica Web",
+        "place": "LinkedIn Learning"
+      }
+    ]
   }
 }
