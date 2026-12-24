@@ -1,6 +1,6 @@
 ---
 import Icon from '../ui/Icon.astro';
-import { buttonVariants } from '../ui/button';
+import ButtonLink from '../ui/ButtonLink.astro';
 import type { Settings } from '@/i18n';
 
 interface Props {
@@ -34,7 +34,7 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
       <a href={langHref} hreflang={langSwitch.lang} lang={langSwitch.lang} class="inline-flex items-center gap-1.5 py-2 text-[0.875rem] text-muted-foreground transition-colors duration-300 hover:text-foreground">
         <Icon name="globe" class="size-4.5" />{langSwitch.label}<span class="sr-only"> {langSwitch.name}</span>
       </a>
-      <a href={navCta.href} aria-current={current(navCta.href)} class={buttonVariants({ size: 'sm' })}>{navCta.label}</a>
+      <ButtonLink href={navCta.href} size="sm" aria-current={current(navCta.href)}>{navCta.label}</ButtonLink>
     </div>
 
     <!-- Popover nativo: Escape, foco de vuelta y estado expandido sin JavaScript.

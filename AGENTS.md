@@ -20,7 +20,7 @@ Documentos rectores (leer antes de cambiar algo relevante):
 
 - **Astro 7** (salida estática) + **TypeScript**.
 - **Tailwind CSS 4** con los tokens en `src/styles/global.css`.
-- **shadcn/ui** (`components.json`, React 19). En `.astro` los enlaces usan `buttonVariants(...)`. Un componente React solo se hidrata (`client:*`) si tiene estado real; hoy ninguno lo necesita.
+- **shadcn/ui** (`components.json`, React 19). En `.astro` los enlaces con forma de botón usan `ButtonLink.astro`. Un componente React solo se hidrata (`client:*`) si tiene estado real; hoy ninguno lo necesita.
 - Sin librerías de animación: CSS, un `IntersectionObserver` y View Transitions nativas.
 - Fuente auto-alojada en `public/fonts/`: Geist variable, subconjunto latino.
 - Gestor de paquetes: **pnpm** (no usar npm ni yarn; el único lockfile es `pnpm-lock.yaml`).
@@ -49,7 +49,7 @@ src/
     settings/            # navegación, contacto, redes
   assets/                # imágenes procesadas por astro:assets (projects/, services/, ambient/)
   components/
-    ui/                  # Button (shadcn), ProjectCard, Facts, ArrowLink, Icon, Particles
+    ui/                  # Button (shadcn), ButtonLink, ProjectCard, Facts, ArrowLink, Icon, Particles
     sections/            # secciones del Inicio; Contact cierra casi todas las páginas
     page/                # bloques de páginas interiores
     case/                # caso de estudio

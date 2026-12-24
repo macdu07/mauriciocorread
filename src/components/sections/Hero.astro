@@ -1,9 +1,8 @@
 ---
 import { Picture } from 'astro:assets';
 import portrait from '@/assets/mauricio-correa.webp';
-import { buttonVariants } from '../ui/button';
+import ButtonLink from '../ui/ButtonLink.astro';
 import Icon from '../ui/Icon.astro';
-import NewTabHint from '../ui/NewTabHint.astro';
 import Particles from '../ui/Particles.astro';
 import { toLocale, ui, whatsappHref, type getPage, type Settings } from '@/i18n';
 
@@ -21,8 +20,8 @@ const { hero, settings } = Astro.props;
     <h1 data-reveal class="max-w-[17ch] text-display">{hero.title}</h1>
     <p data-reveal style="--i:1" class="mt-8 max-w-[46ch] text-lead text-muted-foreground">{hero.lead}</p>
     <div data-reveal style="--i:2" class="mt-10 flex flex-wrap gap-3">
-      <a href={hero.primaryCta.href} class={buttonVariants({ variant: 'accent' })}>{hero.primaryCta.label}</a>
-      <a href={whatsappHref(settings)} target="_blank" rel="noopener" class={buttonVariants({ variant: 'outline' })}>{hero.whatsappLabel}<NewTabHint /></a>
+      <ButtonLink href={hero.primaryCta.href} variant="accent">{hero.primaryCta.label}</ButtonLink>
+      <ButtonLink href={whatsappHref(settings)} variant="outline" external>{hero.whatsappLabel}</ButtonLink>
     </div>
   </div>
   <figure data-reveal style="--i:2" class="md:col-span-4">

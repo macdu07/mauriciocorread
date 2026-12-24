@@ -1,6 +1,5 @@
 ---
-import { buttonVariants } from '../ui/button';
-import NewTabHint from '../ui/NewTabHint.astro';
+import ButtonLink from '../ui/ButtonLink.astro';
 import { getPage, getSettings, toLocale, whatsappHref } from '@/i18n';
 
 const locale = toLocale(Astro.currentLocale);
@@ -15,7 +14,7 @@ const { email } = settings.contact;
     <div class="mt-10 flex flex-wrap items-end justify-between gap-8 lg:mt-16">
       <p class="max-w-[38ch] text-lead">{contact.body}</p>
       <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
-        <a href={whatsappHref(settings)} target="_blank" rel="noopener" class={buttonVariants()}>{contact.whatsappLabel}<NewTabHint /></a>
+        <ButtonLink href={whatsappHref(settings)} external>{contact.whatsappLabel}</ButtonLink>
         {email && <a href={`mailto:${email}`} class="link py-2 font-medium">{contact.emailLabel}</a>}
       </div>
     </div>

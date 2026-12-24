@@ -1,0 +1,126 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib/utils';
+import { buttonVariants } from './button';
+import Icon from './Icon.astro';
+import NewTabHint from './NewTabHint.astro';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'class'> {
+  href: string;
+  variant?: 'default' | 'accent' | 'outline';
+  size?: 'default' | 'sm';
+  /** Abre en otra pestaña: cambia la flecha y añade el aviso para lectores de pantalla. */
+  external?: boolean;
+}
+const { href, variant = 'default', size = 'default', external = false, ...rest } = Astro.props;
+const label = (await Astro.slots.render('default')).trim();
+// Lado final del cuadro, según el largo del texto: así todos los botones se llenan al mismo ritmo.
+const grow = Math.ceil(label.length * 2.1 + 14);
+---
+
+<!-- El cuadro de papel de la portada, dentro del botón: gira y crece hasta llenarlo, y deja su sitio a la flecha. -->
+<a href={href} data-variant={variant} data-size={size} {...(external && { target: '_blank', rel: 'noopener' })} class={cn(buttonVariants({ variant, size }), 'btn')} style={`--grow:${grow}`} {...rest}>
+  <span class="mark" aria-hidden="true"><Icon name={external ? 'arrow-up-right' : 'arrow-right'} class="arrow size-full" /></span>
+  <span class="label"><Fragment set:html={label} />{external && <NewTabHint />}</span>
+</a>
+
+<style>
+  /* Registradas para poder animarlas: el cuadro y el color del texto comparten giro y tamaño. */
+  @property --turn {
+    syntax: '<angle>';
+    inherits: true;
+    initial-value: -16deg;
+  }
+  @property --size {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 1;
+  }
+  .btn {
+    --ink: var(--foreground);
+    --fill: var(--primary);
+    --on-fill: var(--primary-foreground);
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    gap: 10px;
+    padding-left: 1.25rem;
+    transition:
+      --turn 0.8s var(--ease-gentle),
+      --size 0.8s var(--ease-gentle),
+      border-color 0.8s var(--ease-gentle),
+      transform 0.45s var(--ease-soft);
+  }
+  .btn[data-size='sm'] {
+    padding-left: 1rem;
+  }
+  .btn[data-variant='default'] {
+    --ink: var(--primary-foreground);
+    --fill: var(--accent);
+    --on-fill: var(--accent-foreground);
+  }
+  /* Sobre el panel naranja el relleno es claro: en naranja, el botón desaparecería. */
+  :global([data-surface='accent']) .btn[data-variant='default'] {
+    --fill: var(--background);
+    --on-fill: var(--foreground);
+  }
+  .mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    color: var(--on-fill);
+  }
+  .mark::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 9px;
+    height: 9px;
+    border-radius: 1.5px;
+    background: var(--fill);
+    transform: rotate(var(--turn)) scale(var(--size));
+  }
+  .mark :global(.arrow) {
+    opacity: 0;
+    transform: translateX(-8px);
+    transition:
+      opacity 0.3s var(--ease-soft),
+      transform 0.5s var(--ease-soft);
+  }
+  /* El texto cambia de color justo por el borde del cuadro. El borde está a 4,5px por --size del
+     centro de la marca; el texto empieza 18px después (8 de media marca y 10 de separación). */
+  .label {
+    --edge: calc(4.5px * var(--size) - 18px * cos(var(--turn)) + 0.75em * max(sin(var(--turn)), sin(-1 * var(--turn))));
+    line-height: 1.5;
+    color: transparent;
+    background: linear-gradient(calc(90deg + var(--turn)), var(--on-fill) var(--edge), var(--ink) var(--edge));
+    background-clip: text;
+  }
+  .btn:is(:focus-visible, :active) {
+    --turn: 74deg;
+    --size: var(--grow);
+    border-color: var(--fill);
+    & .mark :global(.arrow) {
+      opacity: 1;
+      transform: none;
+      transition-delay: 0.25s;
+    }
+  }
+  @media (hover: hover) {
+    .btn:hover {
+      --turn: 74deg;
+      --size: var(--grow);
+      border-color: var(--fill);
+      & .mark :global(.arrow) {
+        opacity: 1;
+        transform: none;
+        transition-delay: 0.25s;
+      }
+    }
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+</style>

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { buttonVariants } from '@/components/ui/button';
+import ButtonLink from '@/components/ui/ButtonLink.astro';
 import { getPage } from '@/i18n';
 
 // Un solo 404 para todo el sitio (el servidor lo sirve en cualquier ruta): español primero, línea en inglés.
@@ -13,8 +13,8 @@ const t = page.notFound!;
     <h1 class="max-w-[14ch] text-display">{t.title}</h1>
     <p class="mt-8 max-w-[46ch] text-lead text-muted-foreground">{t.body}</p>
     <div class="mt-10 flex flex-wrap gap-3">
-      <a href="/" class={buttonVariants({ variant: 'accent' })}>{t.home}</a>
-      <a href="/proyectos/" class={buttonVariants({ variant: 'outline' })}>{t.projects}</a>
+      <ButtonLink href="/" variant="accent">{t.home}</ButtonLink>
+      <ButtonLink href="/proyectos/" variant="outline">{t.projects}</ButtonLink>
     </div>
     <p lang="en" class="mt-12 text-muted-foreground">{t.alt} <a href="/en/" class="link">{t.altHome}</a></p>
   </section>

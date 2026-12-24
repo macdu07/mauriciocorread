@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 
 /*
  * Botón de shadcn/ui con las variantes de la marca.
- * En páginas .astro los enlaces usan solo `buttonVariants(...)`: mismo aspecto, sin JavaScript.
+ * En páginas .astro los enlaces usan `ButtonLink.astro`, que parte de `buttonVariants(...)`, sin JavaScript.
  */
 export const buttonVariants = cva(
   'inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-colors duration-300 ease-soft disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0',

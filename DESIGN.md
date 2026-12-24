@@ -58,7 +58,7 @@ Una sola serie: bodegones de papel mate sobre crema, con luz de ventana desde ar
 
 ## Movimiento
 
-Solo seis gestos. Usan `--ease-soft`, salvo el menú (`--ease-gentle`, que arranca despacio) y los cuadros (lineal):
+Solo siete gestos. Usan `--ease-soft`, salvo el menú y los botones (`--ease-gentle`, que arranca despacio) y los cuadros (lineal):
 
 1. `data-reveal`: fundido con 14px de desplazamiento, una vez, al entrar en pantalla.
 2. Hover: la captura sube 6px, la flecha avanza 4px, los colores cambian en 0,3s.
@@ -66,6 +66,7 @@ Solo seis gestos. Usan `--ease-soft`, salvo el menú (`--ease-gentle`, que arran
 4. La línea de la cabecera aparece al bajar.
 5. Portada de Inicio: cuadros claros que ascienden despacio detrás del texto (`Particles.astro`), en gunmetal al 9%. Es el único movimiento continuo del sitio y lleva un botón para pausarlo (WCAG 2.2.2).
 6. Menú móvil: se despliega bajo la cabecera en 0,6s y los enlaces entran uno tras otro. El icono se transforma en X. Al cerrar es más breve (0,4s).
+7. Botones (`ButtonLink.astro`): el cuadro de papel que llevan dentro gira y crece hasta llenarlos en 0,8s, el texto cambia de color justo por su borde y la flecha ocupa su sitio. Igual con ratón y con teclado. Rellenos: gunmetal sobre naranja y contorno, naranja sobre gunmetal, claro en el panel naranja.
 
 Con `prefers-reduced-motion` no hay ninguno. Sin JavaScript todo el contenido es visible.
 
