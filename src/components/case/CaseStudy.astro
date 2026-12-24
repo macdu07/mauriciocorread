@@ -24,7 +24,7 @@ const shadow = 'shadow-[0_30px_80px_-36px_rgb(29_39_48/0.5)]';
 
 <article>
   <header class="shell pt-8 lg:pt-12">
-    <a href={projectsHref(locale)} class="group inline-flex items-center gap-2 py-2 text-muted-foreground transition-colors duration-300 hover:text-foreground">
+    <a href={`${projectsHref(locale)}#${p.slug}`} data-back class="group inline-flex items-center gap-2 py-2 text-muted-foreground transition-colors duration-300 hover:text-foreground">
       <Icon name="arrow-left" class="size-5 transition-transform duration-500 ease-soft group-hover:-translate-x-1" />{t.back}
     </a>
     <div class="mt-8 flex flex-wrap items-end justify-between gap-8 lg:mt-12">

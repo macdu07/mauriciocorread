@@ -39,6 +39,7 @@ Entrega: `ask-on-risk`. Commits autorizados por Mauricio el 2026-12-23; push de 
 - 2026-12-24, Mauricio: «quiero en el hero del homepage esta animacion en el fondo: https://codepen.io/Johnm__/pen/qZqgGJ». Adaptada a la paleta, solo CSS.
 - 2026-12-24, Mauricio: «quiero que el icono sea como el primero de aquí https://codepen.io/ainalem/pen/LJYRxz, y que cuando se abra el menu tenga una animacion suave, para que no se abra asi de golpe». La cabecera queda visible y un solo botón abre y cierra.
 - 2026-12-24, Mauricio: «con el selector d eidioma, me gustaria agregarle un icono y el del header, que sea uno o dos pixeles mas pequeño el texto». Icono de globo en cabecera, menú y pie; 14px en la cabecera.
+- 2026-12-24, Mauricio: «si le doy a la botón de volver atrás, no hace la animacion, y carga la pagina de proyectos or completo, podemos mejorar eso, y revisar bien eso en todo el sitio». Causa: el enlace abría el índice arriba del todo, con la tarjeta fuera de pantalla o aún invisible.
 - Pendiente: fusión y despliegue.
 
 Risk: item 5 (dependencias nuevas y CSP del despliegue)

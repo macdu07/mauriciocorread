@@ -174,10 +174,20 @@
   opacity: 1;
   transform: none;
 }
+.motion [data-reveal].is-instant {
+  transition: none;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
+  }
+  /* La cabecera no participa en el fundido y queda por encima de la portada que se mueve. */
+  .site-header {
+    view-transition-name: header;
+  }
+  ::view-transition-group(header) {
+    z-index: 1;
   }
   ::view-transition-group(*) {
     animation-duration: 0.45s;

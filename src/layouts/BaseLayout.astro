@@ -44,6 +44,8 @@ const langHref = locale === 'en' ? alternate.es : alternate.en;
       </>
     )}
     <meta name="theme-color" content="#FEFDFB" />
+    <!-- El primer pintado espera al documento: así la transición encuentra su destino ya colocado. -->
+    <link rel="expect" href="#pie" blocking="render" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/Geist-Variable-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
@@ -66,6 +68,22 @@ const langHref = locale === 'en' ? alternate.es : alternate.en;
         addEventListener('pagehide', function () {
           var menu = document.getElementById('menu');
           if (menu && menu.matches(':popover-open')) menu.hidePopover();
+        });
+        // «Volver a proyectos» regresa por el historial si se llegó desde ahí: misma posición y misma animación.
+        addEventListener('click', function (e) {
+          var link = e.target.closest && e.target.closest('a[data-back]');
+          if (!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          if (document.referrer.split('#')[0] !== link.href.split('#')[0]) return;
+          e.preventDefault();
+          history.back();
+        });
+        // Al llegar a un punto concreto de la página, lo visible ya está ahí: sin segundo fundido.
+        addEventListener('pagereveal', function (e) {
+          if (!e.viewTransition || !location.hash) return;
+          document.querySelectorAll('[data-reveal]').forEach(function (el) {
+            var box = el.getBoundingClientRect();
+            if (box.top < innerHeight && box.bottom > 0) el.classList.add('is-in', 'is-instant');
+          });
         });
         // Revela [data-reveal] una vez al entrar en pantalla.
         if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;

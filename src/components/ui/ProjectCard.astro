@@ -13,7 +13,7 @@ const { project: p, locale, size = 'default', heading: Heading = 'h3' } = Astro.
 const wide = size === 'wide';
 ---
 
-<article data-reveal class="group relative">
+<article id={p.slug} data-reveal class="group relative scroll-mt-8">
   <div class:list={['relative overflow-hidden rounded-lg bg-card', wide ? 'aspect-[7/5] sm:aspect-[2/1]' : 'aspect-[7/5]']}>
     <div class:list={['absolute overflow-hidden rounded-md shadow-[0_24px_60px_-28px_rgb(29_39_48/0.45)] transition-transform duration-700 ease-soft group-hover:-translate-y-1.5', 'top-[9%] left-[6%] w-[88%]', wide && 'sm:w-[69%]']} style={`view-transition-name: cover-${p.slug}`}>
       <Picture src={p.cover} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={wide ? [640, 1000, 1600] : [480, 800, 1200]} sizes={wide ? '(min-width: 640px) 60vw, 88vw' : '(min-width: 768px) 42vw, 86vw'} class="block w-full" />
