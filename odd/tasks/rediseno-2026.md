@@ -34,7 +34,7 @@ Entrega: `ask-on-risk`. Commits autorizados por Mauricio el 2026-12-23; push de 
 - Mauricio (2026-12-23): «Deja el retrato en blanco y negro, lo demás está correcto». Quedan aprobados el retrato, el texto del reto de Obrixor, los cinco proyectos de Inicio y «Colombia y Estados Unidos».
 - Commits en la rama: `867eb58` base técnica (T1), `6639a06` rediseño y contenido (T1-T3), `99f1a1c` tarjeta para compartir (T4), `7ec7bfd` documentación (T4).
 - Revisión nativa de `867eb58` (lentes de riesgo y fiabilidad): aprobada y confirmada. Un aviso no bloqueante, `cn()` no reconocía los tamaños propios; reproducido y corregido en un commit aparte. El rediseño completo excede el tamaño que admite la revisión nativa y, por decisión de Mauricio, solo se revisó la base técnica.
-- Pull request 1 abierto el 2026-12-23. Después, a petición de Mauricio, «Sobre mí» suma una sección sobre su forma de trabajar con IA. Sin confirmar y por eso fuera del texto: si construyó Obrixor solo y con IA, y si terminó el curso Generative AI Leader.
+- Pull request 1 abierto el 2026-12-23. Después, a petición de Mauricio, «Sobre mí» suma una sección sobre su forma de trabajar con IA. Mauricio confirmó: «sí, Obrixor lo construí yo solo con IA, agrégalo». Sin confirmar y fuera del texto: si terminó el curso Generative AI Leader.
 - Pendiente: fusión y despliegue.
 
 Risk: item 5 (dependencias nuevas y CSP del despliegue)

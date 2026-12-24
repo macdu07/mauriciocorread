@@ -46,7 +46,7 @@ Bilingual: Spanish (default, `/`) and English (`/en`). Replaces maurouix.com ("M
 
 - 13 real case studies: 7 with full copy (Project / Challenge / What we built) from maurouix.com (AutoVenz, Encanto Amatista, Daca Trader, Spartan Helmets, Chanell Clean Co, X Sports Helmets, TDB Uniforms); Hacienda Adrenalina, K AZAEL, Importadora Las Carolinas, Indireca and TEN QUIMICA (Hacienda Adrenalina case copy drafted from the live site, pending Mauricio's validation). Spartan and X Sports were built while working at Naikka. Live sites exist for each.
 - Project cover images on maurouix.com.
-- Obrixor (obrixor.com, formerly Ascend Suite): management platform designed and built by Mauricio; public and on sale. Case copy approved by Mauricio on 2026-12-23.
+- Obrixor (obrixor.com, formerly Ascend Suite): management platform designed and built by Mauricio alone, with AI (confirmed by him on 2026-12-23); public and on sale. Case copy approved by Mauricio on 2026-12-23.
 - Career history, tools and education from his CV (`Docs/CV-Diseno-fuente/cv.html`): 14+ years in digital design, 6+ in web development, 60+ sites, stores and landing pages delivered.
 - No testimonials, client counts, or result metrics exist. Never fabricate them.
 

@@ -71,7 +71,7 @@ const pages = defineCollection({
         lead: z.string(),
         story: z.array(z.string()),
         facts: z.array(z.object({ value: z.string(), label: z.string() })),
-        approach: z.object({ title: z.string(), body: z.array(z.string()) }),
+        approach: z.object({ title: z.string(), body: z.array(z.string()), link }),
         experienceTitle: z.string(),
         experience: z.array(z.object({ period: z.string(), role: z.string(), company: z.string(), body: z.string() })),
         skillsTitle: z.string(),

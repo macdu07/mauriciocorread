@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import portrait from '@/assets/mauricio-correa.webp';
+import ArrowLink from '../ui/ArrowLink.astro';
 import Facts from '../ui/Facts.astro';
 import type { getPage } from '@/i18n';
 
@@ -28,6 +29,7 @@ const { about: t, portraitAlt } = Astro.props;
     <h2 data-reveal id="criterio-titulo" class="text-heading md:col-span-6">{t.approach.title}</h2>
     <div data-reveal class="space-y-5 text-lead md:col-span-6">
       {t.approach.body.map((text) => <p>{text}</p>)}
+      <p class="pt-3 text-base"><ArrowLink href={t.approach.link.href}>{t.approach.link.label}</ArrowLink></p>
     </div>
   </div>
 </section>

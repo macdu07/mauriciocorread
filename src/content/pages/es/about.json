@@ -28,8 +28,13 @@
       "title": "La herramienta cambia, el criterio se queda",
       "body": [
         "Durante años mi ventaja fue conocer WordPress a fondo: lo usaba como base y construía encima sitios a medida. Hoy trabajo así con la inteligencia artificial.",
-        "Sé cómo debe verse y funcionar lo que quiero construir. Por eso puedo dirigir la IA con precisión, revisar lo que entrega y corregirla cuando se equivoca. Las decisiones de diseño y de código siguen siendo mías."
-      ]
+        "Sé cómo debe verse y funcionar lo que quiero construir. Por eso puedo dirigir la IA con precisión, revisar lo que entrega y corregirla cuando se equivoca. Las decisiones de diseño y de código siguen siendo mías.",
+        "Así construí Obrixor: una plataforma para web, iOS, Android, macOS y Windows, diseñada y desarrollada por una sola persona."
+      ],
+      "link": {
+        "label": "Ver el caso Obrixor",
+        "href": "/proyectos/obrixor/"
+      }
     },
     "experienceTitle": "Trayectoria",
     "experience": [
