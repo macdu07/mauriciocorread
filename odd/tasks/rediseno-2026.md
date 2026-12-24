@@ -48,5 +48,7 @@ Entrega: `ask-on-risk`. Commits autorizados por Mauricio el 2026-12-23; push de 
 - Mauricio (2026-12-24): «Si, me gustan mucho los cotones y lo demas». Revisión nativa de `6c3e3fa` a `f0ac3ba`, autorizada: aprobada. Un aviso no bloqueante, corregido aparte: el texto de los botones desaparecía al imprimir.
 - Pull request 1 fusionado en `main` el 2026-12-24 (`f797dde`), a petición de Mauricio; ramas borradas.
 - Mauricio (2026-12-24): «eliminar elemento que no se usen en este nuevo sitio que se usaba en el aterior» y «borra IDEA.md, .impeccable y el script, conserva las notas». Las notas son los `.webp.json` con el origen de cada captura. Siguen en el historial de Git.
+- Publicado el 2026-12-24: 36 rutas y 334 recursos correctos en producción. Después, a petición de Mauricio («sube la limpieza junto con el arreglo de la analítica»), la CSP autoriza el script de la analítica de Cloudflare.
+- Pendiente: Safari, Firefox y un teléfono real.
 
 Risk: item 5 (dependencias nuevas y CSP del despliegue)
