@@ -1,20 +1,14 @@
 ---
-import '../styles/tokens.css';
-import '../styles/base.css';
+import '../styles/global.css';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
-import Preloader from '../components/layout/Preloader.astro';
-import Cursor from '../components/ui/Cursor.astro';
 import { getSettings, toLocale } from '../i18n';
 import type { ShareImage } from '../lib/share-image';
 
 interface Props {
   title: string;
   description: string;
-  preloader?: { edition: string };
   alternate?: { es: string; en: string };
-  /** La portada de la página es oscura: el encabezado arranca en crema. */
-  headerOnDark?: boolean;
   /** Páginas fuera del índice (404): sin canonical ni hreflang. */
   noindex?: boolean;
   /** Datos estructurados schema.org (ver src/lib/jsonld.ts). */
@@ -22,7 +16,7 @@ interface Props {
   /** Imagen para compartir (ver src/lib/share-image.ts). */
   image?: ShareImage;
 }
-const { title, description, preloader, alternate = { es: '/', en: '/en/' }, headerOnDark = false, noindex = false, jsonLd, image: pageImage } = Astro.props;
+const { title, description, alternate = { es: '/', en: '/en/' }, noindex = false, jsonLd, image: pageImage } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const settings = await getSettings(locale);
 // Sin imagen propia: la tarjeta de marca del idioma (generada con `pnpm og`).
@@ -33,7 +27,7 @@ const langHref = locale === 'en' ? alternate.es : alternate.en;
 ---
 
 <!doctype html>
-<html lang={locale} class="no-js">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -49,9 +43,12 @@ const langHref = locale === 'en' ? alternate.es : alternate.en;
         <link rel="alternate" hreflang="x-default" href={new URL(alternate.es, Astro.site)} />
       </>
     )}
-    <meta name="theme-color" content="#1D2730" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/Archivo-900-wdth62-100-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#FEFDFB" />
+    <!-- El primer pintado espera al documento: así la transición encuentra su destino ya colocado. -->
+    <link rel="expect" href="#pie" blocking="render" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/Geist-Variable-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -66,43 +63,54 @@ const langHref = locale === 'en' ? alternate.es : alternate.en;
     <meta property="og:image:alt" content={image.alt} />
     <meta name="twitter:card" content="summary_large_image" />
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
-    <script is:inline data-preloader={preloader ? "1" : "0"}>
-      // Preloader solo en la primera visita de la sesión y con movimiento permitido.
+    <script is:inline>
+      // Único script del sitio. Si se edita, actualizar su hash en security-headers.conf.
       (function () {
-        var d = document.documentElement;
-        d.classList.remove('no-js');
-        d.classList.add('js');
-        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var seen = false;
-        try { seen = sessionStorage.getItem('mc-seen') === '1'; } catch (e) {}
-        if (!reduce) {
-          d.classList.add('motion-pending');
-          setTimeout(function () { d.classList.remove('motion-pending'); }, 3500);
-        }
-        // Una transición entre páginas omitida (recarga, pestaña oculta) no es un error.
-        var quiet = function (e) { if (e.viewTransition) e.viewTransition.finished.catch(function () {}); };
-        window.addEventListener('pagereveal', quiet);
-        window.addEventListener('pageswap', quiet);
-        if (!reduce && !seen && document.currentScript && document.currentScript.dataset.preloader === '1') {
-          d.classList.add('is-loading');
-          // Respaldo: si el motor no llega a arrancar el preloader, no tapa la página para siempre.
-          setTimeout(function () { if (!d.dataset.motionBoot) d.classList.remove('is-loading'); }, 4000);
-        }
+        // Al salir se cierra el menú: si no, «Atrás» devolvería la página con el menú abierto.
+        addEventListener('pagehide', function () {
+          var menu = document.getElementById('menu');
+          if (menu && menu.matches(':popover-open')) menu.hidePopover();
+        });
+        // «Volver a proyectos» regresa por el historial si la página anterior de esta pestaña es el índice.
+        addEventListener('click', function (e) {
+          var link = e.target.closest && e.target.closest('a[data-back]');
+          if (!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          var nav = window.navigation, prev = nav && nav.currentEntry && nav.entries()[nav.currentEntry.index - 1];
+          if (!prev || !prev.url || prev.url.split('#')[0] !== link.href.split('#')[0]) return;
+          e.preventDefault();
+          history.back();
+        });
+        // Al volver o al llegar a un punto concreto, lo visible ya está ahí: sin segundo fundido.
+        addEventListener('pagereveal', function (e) {
+          var entry = performance.getEntriesByType('navigation')[0];
+          if (!e.viewTransition || !(location.hash || (entry && entry.type === 'back_forward'))) return;
+          document.querySelectorAll('[data-reveal]').forEach(function (el) {
+            var box = el.getBoundingClientRect();
+            if (box.top < innerHeight && box.bottom > 0) el.classList.add('is-in', 'is-instant');
+          });
+        });
+        // Revela [data-reveal] una vez al entrar en pantalla.
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        document.documentElement.classList.add('motion');
+        document.addEventListener('DOMContentLoaded', function () {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              e.target.classList.add('is-in');
+              io.unobserve(e.target);
+            });
+          }, { rootMargin: '0px 0px -8% 0px' });
+          document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+        });
       })();
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#contenido">{settings.skipLink}</a>
-    {preloader && <Preloader edition={preloader.edition} name={settings.siteName} />}
-    <Header settings={settings} homeHref={homeHref} langHref={langHref} onDark={headerOnDark} />
-    <main id="contenido">
+    <a href="#contenido" class="sr-only z-60 rounded-full bg-primary text-primary-foreground focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:px-5 focus:py-3">{settings.skipLink}</a>
+    <Header settings={settings} homeHref={homeHref} langHref={langHref} />
+    <main id="contenido" tabindex="-1" class="outline-none">
       <slot />
     </main>
     <Footer settings={settings} langHref={langHref} />
-    <Cursor />
-    <script>
-      import { boot } from '../scripts/motion/main';
-      boot();
-    </script>
   </body>
 </html>

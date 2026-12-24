@@ -1,6 +1,6 @@
 ---
 title: "TDB Uniforms"
-order: 7
+order: 11
 featured: false
 year: null
 categories: ["Web Design", "E-Commerce"]

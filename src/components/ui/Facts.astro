@@ -1,0 +1,15 @@
+---
+interface Props {
+  facts: { value: string; label: string }[];
+}
+const { facts } = Astro.props;
+---
+
+<dl data-reveal class="divide-y border-y">
+  {facts.map((fact) => (
+    <div class="grid grid-cols-[minmax(6rem,2fr)_3fr] items-baseline gap-6 py-5">
+      <dt class="order-2 text-muted-foreground">{fact.label}</dt>
+      <dd class="text-[clamp(2rem,1.6rem+1.6vw,3rem)] leading-none font-medium tracking-[-0.04em] tabular-nums">{fact.value}</dd>
+    </div>
+  ))}
+</dl>

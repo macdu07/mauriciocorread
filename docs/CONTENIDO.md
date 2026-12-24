@@ -11,58 +11,52 @@ Guía para cambiar textos, enlaces, imágenes y datos del sitio. Todo el conteni
 | Qué | Dónde | Idioma |
 |---|---|---|
 | Nombre, cargo, navegación, botón "Hablemos", selector de idioma, contacto, redes, pie | `src/content/settings/es.json` y `en.json` | Uno por idioma |
-| Textos de la home (héroe, manifiesto, marquesina, contacto) | `src/content/pages/es/home.json` y `en/home.json` | Uno por idioma |
-| Etiquetas menores de interfaz (botones y mensajes del sistema) | `src/i18n/index.ts` | Hoy solo tiene utilidades de idioma; las etiquetas nuevas van aquí, en ES y EN |
-| Imágenes de proyectos | `src/assets/projects/` | Compartidas |
+| Textos de cada página | `src/content/pages/{es,en}/`: `home`, `about`, `services`, `projects`, `contact`, `case`, `notfound` | Uno por idioma |
+| Casos de estudio | `src/content/projects/{es,en}/<slug>.md` | Uno por idioma |
+| Servicios | `src/content/services/{es,en}/<slug>.md` | Uno por idioma |
+| Etiquetas menores de interfaz | `src/i18n/index.ts` | ES y EN en el mismo archivo |
+| Imágenes de proyectos | `src/assets/projects/<slug>/` (`cover`, `detail`, `mobile`) | Compartidas |
+| Retrato | `src/assets/mauricio-correa.webp` | Compartido |
 | Logotipo y favicon | `src/assets/brand/`, `public/brand/`, `public/favicon.svg` | Compartidos |
-
-Las páginas de proyectos, servicios, sobre mí y contacto todavía no tienen archivo de contenido: se crearán con el rediseño (`pages/{es,en}/<slug>.json`).
 
 ## Ajustes generales (`settings`)
 
 Cada archivo de `src/content/settings/` describe la navegación, el contacto y el pie. Campos principales:
 
-- `siteName`, `role`: nombre y cargo que aparecen en la cabecera y el pie.
+- `siteName`, `role`, `location`: nombre, cargo y ciudad. Si cambian `siteName` o `role`, ejecutar `pnpm og`.
 - `nav`: lista de enlaces `{ label, href }` del menú principal.
-- `navCta`: botón de la cabecera (por defecto "Hablemos", enlaza a `#contacto`).
+- `navCta`: botón de la cabecera (enlaza a la página de contacto).
 - `langSwitch`: enlace para cambiar de idioma. En español apunta a `/en/`; en inglés, a `/` (con `lang: "es"`).
 - `contact.whatsapp`: número en formato internacional **sin el signo +** (ej. `573023725631`).
 - `contact.whatsappDisplay`: cómo se muestra el número en pantalla.
 - `contact.whatsappMessage`: mensaje precargado al abrir WhatsApp.
-- `contact.email`: **pendiente de confirmar por Mauricio.** Hoy está vacío.
+- `contact.email`: correo público.
 - `social`: lista de redes `{ label, href }`.
-- `footer`: frase de cierre, copyright y texto del botón "Volver arriba".
+- `footer`: copyright y texto de «Volver arriba».
 
-## Textos de la home (`pages/<idioma>/home.json`)
+## Trayectoria (`pages/<idioma>/about.json`)
 
-Estructura por bloques:
+- `facts`: las tres cifras. También se muestran en Inicio.
+- `approach`: título, párrafos y enlace sobre cómo trabaja con IA.
+- `experience`: un bloque por etapa con `period`, `role`, `company` (puede ir vacío) y `body`. La más reciente va primero.
+- `skills`: grupos de herramientas. Es el único lugar del sitio donde se nombran.
+- `education`: estudios y cursos terminados.
 
-- `meta`: título y descripción para buscadores y para compartir enlaces.
-- `preloader.edition`: texto de la pantalla de carga.
-- `hero`: nombre en dos líneas, titular, texto de apoyo, dos botones, estadística, sello giratorio, pista de scroll y capturas de proyectos (`screens`, cada una con `image`, `alt` y `name`).
-- `manifesto`: folio, frase principal (`statement`), parte resaltada (`highlight`) y cuerpo.
-- `marquee`: palabras de la franja animada.
-- `contact`: folio, título, texto, tarjeta de datos (`ticket`) y etiquetas de los botones de contacto.
+## Proyectos (`projects/<idioma>/<slug>.md`)
 
-Cada `alt` de imagen debe describir la captura, no repetir el nombre del proyecto solo.
+- `order`: posición en el índice. El primero se muestra a todo el ancho.
+- `featured`: aparece en Inicio. Funciona mejor con cinco (uno grande y cuatro en parejas).
+- `credit`: nota de contexto que se muestra en la ficha.
+- `year`: `null` si no está confirmado.
 
 ## Imágenes
 
-- Guardar las imágenes en `src/assets/projects/` en formato `.webp`.
-- Referenciarlas desde JSON con ruta relativa, por ejemplo `"../../../assets/projects/autovenz.webp"`.
-- Astro las optimiza en el build.
-- No usar fotos de Mauricio.
+- `cover` y `detail`: capturas de 1920×1280 en `.webp`. `mobile`: 886×1920.
+- Astro genera los tamaños y formatos en el build.
 
 ## Lo que no se inventa
 
-El sitio no puede incluir cifras, testimonios, nombres de clientes, resultados ni años de proyectos que no estén confirmados. Lo que falta se deja marcado y se consulta a Mauricio. Pendientes actuales (según [PRODUCT.md](../PRODUCT.md)):
-
-- Correo de contacto definitivo.
-- Handle de Instagram: `@mauriciocorread` o `@maurouix`.
-- Año de cada proyecto (hoy solo consta el de Daca Trader: 2024).
-- Entregables de cada servicio.
-- Redacción del proceso de trabajo.
-- Preguntas frecuentes y, si aplica, formulario de brief.
+El sitio no puede incluir cifras, testimonios, nombres de clientes, resultados ni años de proyectos que no estén confirmados. Lo que falta se deja marcado y se consulta a Mauricio. Pendiente: el año de cada proyecto (solo consta el de Daca Trader, 2024).
 
 ## Migración a un CMS (Strapi)
 

@@ -14,8 +14,9 @@ const root = resolve(import.meta.dirname, '../..');
 const chrome = process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const site = new URL((await readFile(join(root, 'astro.config.mjs'), 'utf8')).match(/site:\s*'([^']+)'/)[1]);
 const template = await readFile(join(import.meta.dirname, 'template.html'), 'utf8');
-// La máscara va en data URI: Chrome no aplica máscaras cargadas desde file://.
+// Las imágenes van en data URI: Chrome no aplica máscaras cargadas desde file://.
 const mask = `data:image/svg+xml,${encodeURIComponent(await readFile(join(root, 'public/brand/m.svg'), 'utf8'))}`;
+const portrait = `data:image/webp;base64,${await readFile(join(root, 'src/assets/mauricio-correa.webp'), 'base64')}`;
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const work = await mkdtemp(join(tmpdir(), 'mc-og-'));
@@ -27,7 +28,8 @@ for (const locale of ['es', 'en']) {
     .replaceAll('{{fonts}}', pathToFileURL(join(root, 'public/fonts')).href)
     .replace('{{mask}}', mask)
     .replace('{{domain}}', esc(site.hostname))
-    .replace('{{nameLines}}', settings.siteName.split(' ').map((w) => `<span>${esc(w)}</span>`).join(''))
+    .replace('{{portrait}}', portrait)
+    .replace('{{name}}', esc(settings.siteName))
     .replace('{{role}}', esc(settings.role));
   const page = join(work, `${locale}.html`);
   const out = join(root, `public/og/${locale}.png`);

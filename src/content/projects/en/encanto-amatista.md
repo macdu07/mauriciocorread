@@ -1,6 +1,6 @@
 ---
 title: "Encanto Amatista"
-order: 2
+order: 3
 featured: true
 year: null
 categories: ["Web Design", "E-Commerce"]

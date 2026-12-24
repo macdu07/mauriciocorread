@@ -1,210 +1,178 @@
 ---
-import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
-import type { getSettings } from '../../i18n';
+import ButtonLink from '../ui/ButtonLink.astro';
+import type { Settings } from '@/i18n';
 
 interface Props {
-  settings: Awaited<ReturnType<typeof getSettings>>;
+  settings: Settings;
   homeHref: string;
-  langHref?: string;
-  onDark?: boolean;
+  langHref: string;
 }
-const { settings, homeHref, langHref = settings.langSwitch.href, onDark = false } = Astro.props;
+const { settings, homeHref, langHref } = Astro.props;
+const { langSwitch, navCta } = settings;
+const path = Astro.url.pathname;
+const current = (href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
 ---
 
-<header class:list={["header", onDark && "header--on-dark"]} data-header>
-  <a class="header__brand" href={homeHref} aria-label={`${settings.siteName}, ${settings.a11y.home}`}>
-    <span class="header__logo" aria-hidden="true"></span>
-    <span class="header__name">{settings.siteName}</span>
-  </a>
-
-  <nav class="header__nav" aria-label={settings.a11y.navMain}>
-    <ul role="list">
-      {settings.nav.map((item) => (
-        <li><a href={item.href} data-cursor-hover>{item.label}</a></li>
-      ))}
-    </ul>
-  </nav>
-
-  <div class="header__actions">
-    <a class="header__lang" href={langHref} hreflang={settings.langSwitch.lang} lang={settings.langSwitch.lang}>
-      {settings.langSwitch.label}<span class="visually-hidden"> {settings.langSwitch.name}</span>
+<header class="site-header sticky top-0 z-50 bg-background">
+  <div class="shell flex h-20 items-center justify-between gap-6">
+    <a href={homeHref} class="inline-flex items-center gap-3 text-lg font-semibold tracking-tight" aria-label={`${settings.siteName}, ${settings.a11y.home}`}>
+      <span class="mark" aria-hidden="true"></span>
+      {settings.siteName}
     </a>
-    <Button href={settings.navCta.href} variant="orange" class="header__cta">{settings.navCta.label}</Button>
-    <button class="header__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
-      <span class="visually-hidden" data-menu-label data-open={settings.menuLabel.open} data-close={settings.menuLabel.close}>{settings.menuLabel.open}</span>
-      <Icon name="menu" size="1.5rem" class="header__icon-menu" />
-      <Icon name="close" size="1.5rem" class="header__icon-close" />
+
+    <div class="hidden items-center gap-9 md:flex">
+      <nav aria-label={settings.a11y.navMain}>
+        <ul class="flex gap-8">
+          {settings.nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={current(item.href)} class="py-2 text-base text-muted-foreground transition-colors duration-300 hover:text-foreground aria-[current]:text-foreground">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <a href={langHref} hreflang={langSwitch.lang} lang={langSwitch.lang} class="inline-flex items-center gap-1.5 py-2 text-[0.875rem] text-muted-foreground transition-colors duration-300 hover:text-foreground">
+        <Icon name="globe" class="size-4.5" />{langSwitch.label}<span class="sr-only"> {langSwitch.name}</span>
+      </a>
+      <ButtonLink href={navCta.href} size="sm" aria-current={current(navCta.href)}>{navCta.label}</ButtonLink>
+    </div>
+
+    <!-- Popover nativo: Escape, foco de vuelta y estado expandido sin JavaScript.
+         Icono adaptado de «Flippin' burgers», de Mikael Ainalem
+         (https://codepen.io/ainalem/pen/LJYRxz), licencia MIT de los pens públicos. -->
+    <button type="button" popovertarget="menu" class="burger -mr-4 grid size-14 place-items-center overflow-clip rounded-full md:hidden">
+      <span class="sr-only">{settings.a11y.navMenu}</span>
+      <svg viewBox="0 0 100 100" class="size-14" aria-hidden="true" focusable="false">
+        <path d="m 30,33 h 40 c 0,0 9.044436,-0.654587 9.044436,-8.508902 0,-7.854315 -8.024349,-11.958003 -14.89975,-10.85914 -6.875401,1.098863 -13.637059,4.171617 -13.637059,16.368042 v 40" />
+        <path d="m 30,50 h 40" />
+        <path d="m 30,67 h 40 c 12.796276,0 15.357889,-11.717785 15.357889,-26.851538 0,-15.133752 -4.786586,-27.274118 -16.667516,-27.274118 -11.88093,0 -18.499247,6.994427 -18.435284,17.125656 l 0.252538,40" />
+      </svg>
     </button>
   </div>
 
-  <div class="menu grain" id="menu" data-surface="orange" data-menu hidden>
-    <nav aria-label={settings.a11y.navMenu}>
-      <ul role="list">
-        {settings.nav.map((item) => (
-          <li><a class="poster menu__link" href={item.href}>{item.label}</a></li>
+  <div id="menu" popover class="menu md:hidden">
+    <nav aria-label={settings.a11y.navMenu} class="pt-6">
+      <ul class="border-t">
+        {[...settings.nav, navCta].map((item, i) => (
+          <li class="border-b" style={`--i:${i}`} data-menu-item>
+            <a href={item.href} aria-current={current(item.href)} class="block py-5 text-heading font-medium">{item.label}</a>
+          </li>
         ))}
       </ul>
     </nav>
-    <p class="menu__foot">
-      <a class="menu__lang" href={langHref} hreflang={settings.langSwitch.lang} lang={settings.langSwitch.lang}>{settings.langSwitch.label}<span class="visually-hidden"> {settings.langSwitch.name}</span></a>
-      <span>{settings.role}</span>
+    <p class="mt-8" style={`--i:${settings.nav.length + 1}`} data-menu-item>
+      <a href={langHref} hreflang={langSwitch.lang} lang={langSwitch.lang} class="group inline-flex items-center gap-2 py-2">
+        <Icon name="globe" class="size-5" /><span class="link group-hover:decoration-current">{langSwitch.name}</span>
+      </a>
     </p>
   </div>
 </header>
 
 <style>
-  .header {
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 100;
-    height: var(--header-h);
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: var(--space-m);
-    padding-inline: var(--gutter);
-    color: var(--cm-gunmetal);
-    transition:
-      transform var(--dur-m) var(--ease-out),
-      background-color var(--dur-s) var(--ease-soft),
-      color var(--dur-s) var(--ease-soft);
-  }
-  .header--on-dark:not(:global(.is-solid)) {
-    color: var(--cm-cream);
-  }
-  .header--on-dark:not(:global(.is-solid)) .header__menu {
-    background: var(--cm-cream);
-    color: var(--cm-gunmetal);
-  }
-  :global(.header.is-solid) {
-    background: color-mix(in oklab, var(--cm-cream) 94%, transparent);
-    box-shadow: 0 1px 0 rgb(29 39 48 / 0.12);
-  }
-  :global(.header.is-hidden) {
-    transform: translateY(-110%);
-  }
-  .header__brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.7rem;
-    text-decoration: none;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    justify-self: start;
-  }
-  .header__logo {
-    width: 2.1rem;
+  .mark {
+    width: 1.75rem;
     aspect-ratio: 880 / 695;
     background: currentColor;
     mask: url('/brand/m.svg') center / contain no-repeat;
   }
-  .header__nav ul {
-    display: flex;
-    gap: clamp(1rem, 2.4vw, 2.4rem);
+  /* Cada trazo es una línea continua: solo se ve un tramo, que avanza hasta formar la X. */
+  .burger {
+    /* overflow-clip: al girar, la caja del SVG sobresaldría y ensancharía la página. */
+    -webkit-tap-highlight-color: transparent;
   }
-  .header__nav a {
-    text-decoration: none;
-    font-weight: 500;
-    font-size: var(--step--1);
-    background: linear-gradient(currentColor, currentColor) left bottom / 0 1.5px no-repeat;
-    padding-bottom: 2px;
-    transition: background-size var(--dur-s) var(--ease-out);
+  .burger svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linecap: round;
+    transition: transform 0.5s var(--ease-gentle);
   }
-  .header__nav a:hover {
-    background-size: 100% 1.5px;
+  .burger path {
+    transition: stroke-dashoffset 0.5s var(--ease-gentle);
   }
-  .header__actions {
-    justify-self: end;
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
+  .burger path:first-child {
+    stroke-dasharray: 40 139;
   }
-  .header__lang {
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-decoration: none;
-    padding: 0.45rem 0.55rem;
-    border-radius: var(--radius-s);
-    box-shadow: inset 0 0 0 1px currentColor;
+  .burger path:last-child {
+    stroke-dasharray: 40 180;
   }
-  .header :global(.header__cta) {
-    min-height: 2.6rem;
-    font-size: var(--step--1);
-    padding-left: 1rem;
+  .site-header:has(.menu:popover-open) .burger {
+    & svg {
+      transform: rotate(45deg);
+    }
+    & path:first-child {
+      stroke-dashoffset: -98px;
+    }
+    & path:last-child {
+      stroke-dashoffset: -138px;
+    }
   }
-  .header :global(.header__cta .btn__icon) {
-    width: 1.6rem;
-    height: 1.6rem;
-  }
-  .header__menu :global(.header__icon-close),
-  .header__menu[aria-expanded='true'] :global(.header__icon-menu) {
-    display: none;
-  }
-  .header__menu[aria-expanded='true'] :global(.header__icon-close) {
-    display: block;
-  }
-  .header__menu {
-    display: none;
-    width: 2.75rem;
-    height: 2.75rem;
-    place-items: center;
-    border-radius: var(--radius-s);
-    background: var(--cm-gunmetal);
-    color: var(--cm-cream);
-    position: relative;
-    z-index: 2;
-  }
+
+  /* El menú se despliega bajo la cabecera, que sigue visible con el mismo botón. */
   .menu {
     position: fixed;
-    inset: 0;
-    z-index: 1;
-    display: grid;
-    align-content: space-between;
-    padding: calc(var(--header-h) + var(--space-l)) var(--gutter) var(--space-l);
-    clip-path: inset(0 0 0 0);
+    inset: 5rem 0 auto;
+    width: 100%;
+    max-width: none;
+    height: calc(100dvh - 5rem);
+    max-height: none;
+    margin: 0;
+    padding: 0 clamp(1.25rem, 4vw, 3rem) 2rem;
+    background: var(--background);
+    color: var(--foreground);
+    overflow-y: auto;
+    clip-path: inset(0 0 100%);
+    transition:
+      clip-path 0.4s var(--ease-gentle),
+      display 0.4s allow-discrete,
+      overlay 0.4s allow-discrete;
   }
-  .menu[hidden] {
-    display: none;
+  .menu [data-menu-item] {
+    opacity: 0;
+    transform: translateY(1rem);
+    transition:
+      opacity 0.25s var(--ease-soft),
+      transform 0.25s var(--ease-soft);
   }
-  .menu ul {
-    display: grid;
-    gap: 0.4rem;
-  }
-  .menu__link {
-    font-size: clamp(3.6rem, 17vw, 7rem);
-    text-decoration: none;
-    display: inline-block;
-  }
-  .menu__foot {
-    display: flex;
-    justify-content: space-between;
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-  /* Mismo chip que el selector del header: objetivo táctil de 24 px o más */
-  .menu__lang {
-    font-weight: 600;
-    text-decoration: none;
-    padding: 0.45rem 0.55rem;
-    border-radius: var(--radius-s);
-    box-shadow: inset 0 0 0 1px currentColor;
-  }
-  @media (max-width: 860px) {
-    .header {
-      grid-template-columns: 1fr auto;
+  .menu:popover-open {
+    clip-path: inset(0);
+    & [data-menu-item] {
+      opacity: 1;
+      transform: none;
     }
-    .header__nav,
-    .header__lang,
-    .header :global(.header__cta) {
-      display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu:popover-open {
+      transition-duration: 0.6s;
+      & [data-menu-item] {
+        transition-duration: 0.7s;
+        transition-delay: calc(0.18s + var(--i) * 0.06s);
+      }
     }
-    .header__menu {
-      display: grid;
+  }
+  @starting-style {
+    .menu:popover-open {
+      clip-path: inset(0 0 100%);
+      & [data-menu-item] {
+        opacity: 0;
+        transform: translateY(1rem);
+      }
+    }
+  }
+  /* La línea inferior aparece al dejar el borde superior. Sin soporte, simplemente no está. */
+  @supports (animation-timeline: scroll()) {
+    .site-header {
+      animation: header-line linear both;
+      animation-timeline: scroll();
+      animation-range: 0 5rem;
+    }
+  }
+  @keyframes header-line {
+    from {
+      box-shadow: 0 1px 0 transparent;
+    }
+    to {
+      box-shadow: 0 1px 0 var(--border);
     }
   }
 </style>

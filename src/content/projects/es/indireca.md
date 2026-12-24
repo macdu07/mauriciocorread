@@ -1,9 +1,9 @@
 ---
 title: "Indireca"
-order: 11
+order: 9
 featured: false
 year: null
-categories: ["Diseño Web", "Automotriz"]
+categories: ["Diseño web", "Automotriz"]
 stack: ["Diseño UI/UX", "Desarrollo web", "Catálogo de productos"]
 summary: "Motores y autopartes con un catálogo claro y una ruta directa a la cotización."
 description: "Sitio para un proveedor colombiano de motores y autopartes, con catálogos por tipo de vehículo, servicios y blog."

@@ -12,17 +12,17 @@ Bilingüe: español por defecto (`/`) e inglés (`/en`). Reemplaza a maurouix.co
 | [README.md](README.md) | Este archivo: puesta en marcha, comandos, estructura y despliegue. |
 | [AGENTS.md](AGENTS.md) | Reglas de contenido, marca, movimiento y calidad mínima antes de dar algo por terminado. |
 | [PRODUCT.md](PRODUCT.md) | Verdad de producto: usuarios, propósito, compromisos de marca y evidencia disponible. |
-| [IDEA.md](IDEA.md) | Idea completa: concepto "Carteles en movimiento", sistema visual y de movimiento, mapa del sitio, copy por sección y hoja de ruta. |
+| [DESIGN.md](DESIGN.md) | Sistema de diseño vigente. |
+| [IDEA.md](IDEA.md) | Histórico: concepto de la primera versión. |
 | [docs/CONTENIDO.md](docs/CONTENIDO.md) | Cómo editar textos, imágenes y proyectos en español e inglés. |
-| `DESIGN.md` | Sistema de diseño tal como quedó construido. Se genera al cerrar la fase visual; todavía no existe. |
-| `.impeccable/` | Brief de superficie y contrato de dirección. Solo para desarrollo; nunca se copia al código servido. |
+| `.impeccable/` | Histórico: brief visual de la primera versión. |
 
 ## Stack
 
 - **Astro 7** en salida estática + **TypeScript**.
-- **CSS nativo con tokens** (`src/styles/tokens.css`), con estilos acotados a cada componente `.astro`. Sin Tailwind ni framework de UI.
-- **GSAP 3** (ScrollTrigger, SplitText, Flip, CustomEase) y **Lenis** para el scroll suave.
-- Fuentes auto-alojadas en `public/fonts/`: Geist, Geist Mono y Archivo (peso 900, eje `wdth` 62–100), con subconjunto latino.
+- **Tailwind CSS 4** y **shadcn/ui** (React 19, renderizado en el build: no envía JavaScript al visitante).
+- Sin librerías de animación.
+- Fuente auto-alojada en `public/fonts/`: Geist variable, subconjunto latino.
 - Despliegue en **Coolify** con Docker.
 
 ## Puesta en marcha
@@ -44,6 +44,7 @@ El sitio queda en <http://localhost:4321>.
 | `pnpm build` | Build estático en `dist/`. Debe terminar sin errores. |
 | `pnpm preview` | Sirve el build generado para revisarlo tal como irá a producción. |
 | `pnpm check` | Verificación de tipos de Astro. |
+| `pnpm og` | Regenera las imágenes para compartir (necesita Google Chrome). |
 
 ## Estructura
 
@@ -51,18 +52,20 @@ El sitio queda en <http://localhost:4321>.
 src/
   content.config.ts      # colecciones y esquemas Zod
   content/               # todo el texto editable, por idioma
-    pages/{es,en}/       # textos de cada sección
+    pages/{es,en}/       # textos de cada página
+    projects/{es,en}/    # casos de estudio
+    services/{es,en}/
     settings/            # navegación, contacto, redes y pie
   assets/                # imágenes procesadas por astro:assets
   components/
-    ui/                  # piezas reutilizables (Button, Stamp, Marquee, Cursor…)
-    sections/            # láminas de la home
-    layout/              # Header, Footer, Preloader
+    ui/                  # piezas reutilizables (Button, ProjectCard, Facts…)
+    sections/            # secciones del Inicio
+    page/, case/         # páginas interiores y casos de estudio
+    layout/              # Header y Footer
   i18n/                  # etiquetas menores de interfaz (ES/EN)
   layouts/
   pages/                 # rutas: español sin prefijo, inglés en /en/
-  scripts/motion/        # módulos de animación (GSAP y Lenis)
-  styles/                # tokens, base y tipografía
+  styles/global.css      # Tailwind, tokens y movimiento
 public/                  # fuentes, favicon y logotipo sin procesar
 ```
 
@@ -81,10 +84,10 @@ Esto permite conectar más adelante un CMS (Strapi) cambiando solo los *loaders*
 ## Reglas básicas
 
 - **Sin cifras, testimonios, clientes ni años inventados.** Lo pendiente se marca y se consulta a Mauricio.
-- **Mauricio no aparece en fotos.**
-- **Movimiento:** anima solo `transform`, `opacity`, `clip-path` y `mask`. El contenido debe verse sin JavaScript. Con `prefers-reduced-motion` no hay Lenis, parallax ni pin.
+- **Retrato:** solo `src/assets/mauricio-correa.webp`.
+- **Movimiento:** suave y escaso, descrito en [DESIGN.md](DESIGN.md). El contenido se ve sin JavaScript y con `prefers-reduced-motion` no hay animación.
 - **Paleta fija:** crema `#F8F3EA`, turquesa `#00AEAE`, naranja `#FF6B30`, gunmetal `#1D2730`, rojo `#EB3D40` (solo puntual).
-- **Tipografía:** Geist para todo. Archivo solo para titulares-cartel gigantes.
+- **Tipografía:** Geist para todo.
 
 ## Calidad antes de dar algo por terminado
 

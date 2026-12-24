@@ -3,7 +3,7 @@ title: "Importadora Las Carolinas"
 order: 10
 featured: false
 year: null
-categories: ["Diseño Web", "Comercio Exterior"]
+categories: ["Diseño web", "Comercio exterior"]
 stack: ["Diseño UI/UX", "Desarrollo web", "Conversión"]
 summary: "Comercio internacional explicado con claridad para empresas de cualquier tamaño."
 description: "Sitio para una importadora que gestiona compras, logística, control de calidad y marcas propias en varios mercados internacionales."

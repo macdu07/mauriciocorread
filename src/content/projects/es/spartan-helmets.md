@@ -1,9 +1,9 @@
 ---
 title: "Spartan Helmets"
-order: 4
+order: 5
 featured: true
 year: null
-categories: ["Diseño Web", "E-Commerce"]
+categories: ["Diseño web", "E-commerce"]
 stack: ["Diseño UI/UX", "E-commerce", "Rendimiento"]
 summary: "Un e-commerce robusto para equipamiento certificado DOT, ECE y CE."
 description: "Marca de equipamiento protector para motociclistas con certificaciones DOT, ECE y CE. Diseño y desarrollo de un e-commerce robusto que combina identidad de marca fuerte con una experiencia de compra funcional y orientada a la conversión."

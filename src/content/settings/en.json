@@ -1,6 +1,6 @@
 {
   "siteName": "Mauricio Correa",
-  "role": "UI/UX Design · Web Development · AI",
+  "role": "UI/UX designer and web developer",
   "skipLink": "Skip to content",
   "nav": [
     {
@@ -14,25 +14,17 @@
     {
       "label": "About",
       "href": "/en/about/"
-    },
-    {
-      "label": "Contact",
-      "href": "/en/contact/"
     }
   ],
   "navCta": {
-    "label": "Let's talk",
-    "href": "/en/#contacto"
+    "label": "Contact",
+    "href": "/en/contact/"
   },
   "langSwitch": {
     "label": "ES",
     "href": "/",
     "lang": "es",
     "name": "Español"
-  },
-  "menuLabel": {
-    "open": "Open menu",
-    "close": "Close menu"
   },
   "a11y": {
     "home": "home",
@@ -61,8 +53,8 @@
     }
   ],
   "footer": {
-    "closing": "Every design tells a story. What's yours?",
     "copyright": "© 2026 Mauricio Correa",
     "backToTop": "Back to top"
-  }
+  },
+  "location": "Medellín, Colombia"
 }

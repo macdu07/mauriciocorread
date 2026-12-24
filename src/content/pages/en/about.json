@@ -1,19 +1,149 @@
 {
   "meta": {
     "title": "About Mauricio Correa — UI/UX designer and web developer",
-    "description": "A graphic and web designer with more than a decade connecting brand identity, interface design, web development and, today, artificial intelligence."
+    "description": "More than 14 years in digital design, more than 6 in web development and over 60 sites delivered. See Mauricio Correa’s experience and tools."
   },
   "aboutPage": {
-    "title": "About",
-    "lead": "Graphic and web designer. More than a decade connecting identity, interface and code. Today, artificial intelligence too.",
-    "storyTitle": "From print to the web",
+    "title": "I design the interface and build it too.",
+    "lead": "I’m a UI/UX designer and web developer in Medellín, Colombia. I cover the full cycle of a project, so the idea reaches the published site without getting lost between teams.",
     "story": [
-      "I started in graphic design and over the years brought that craft to the web: the same care for identity, hierarchy and detail, now applied to interfaces people use every day.",
-      "I worked as a web developer at Naikka, where I built online stores for motorcycle gear brands, and today I work independently with brands in Colombia and the United States.",
-      "Today I design the experience, build it with the technology that best fits each project and add AI and automation, so your website doesn't just look good: it works for your business."
+      "I started in graphic and product design in 2011. I kept the same care for identity, hierarchy and detail, now applied to interfaces people use every day.",
+      "Since 2019 I have focused on the web: first as head of design and development at an agency, then as a developer, and today independently. I add automation and artificial intelligence to that craft when they save the business work."
     ],
-    "storyFolio": "Story",
-    "storyFrom": "Print",
-    "storyTo": "Web"
+    "facts": [
+      {
+        "value": "14+",
+        "label": "years in digital design"
+      },
+      {
+        "value": "6+",
+        "label": "years in web development"
+      },
+      {
+        "value": "60+",
+        "label": "websites, stores and landing pages delivered"
+      }
+    ],
+    "approach": {
+      "title": "The tools change, the judgment stays",
+      "image": "../../../assets/ambient/criterio.webp",
+      "body": [
+        "For years my edge was knowing WordPress inside out: I used it as a foundation and built custom sites on top of it. Today I work that way with artificial intelligence.",
+        "I know how the things I want to build should look and work. That is why I can direct AI precisely, review what it delivers and correct it when it gets something wrong. The design and code decisions are still mine.",
+        "That is how I built Obrixor: a platform for web, iOS, Android, macOS and Windows, designed and developed by one person."
+      ],
+      "link": {
+        "label": "See the Obrixor case",
+        "href": "/en/projects/obrixor/"
+      }
+    },
+    "experienceTitle": "Experience",
+    "experience": [
+      {
+        "period": "2026 – now",
+        "role": "Independent designer and developer",
+        "company": "",
+        "body": "Design, development and automation for brands in Colombia and the United States. I also designed and built Obrixor, a management platform for waterproofing companies."
+      },
+      {
+        "period": "2025 – 2026",
+        "role": "Web developer",
+        "company": "Naikka S.A.S.",
+        "body": "I designed and built four corporate sites and online stores (Spartan Helmets, X Sports, Kontrol and NIU Colombia) and around 10 landing pages for AKT campaigns."
+      },
+      {
+        "period": "2019 – 2025",
+        "role": "Head of design and technology development",
+        "company": "RMD Agencia",
+        "body": "I led more than 50 websites and platforms with a team of six: four graphic designers and two web developers. I set up email, WhatsApp and chatbot automations."
+      },
+      {
+        "period": "2011 – 2019",
+        "role": "Graphic and product designer",
+        "company": "Gaveta, Arteiko’s and Intermarcas",
+        "body": "Garment prints, sports uniforms for companies such as Colanta and Comfama, sports footwear and campaign pieces for Universal Street."
+      }
+    ],
+    "skillsTitle": "Tools",
+    "skills": [
+      {
+        "name": "Design",
+        "items": [
+          "Figma",
+          "Photoshop",
+          "Illustrator",
+          "Affinity Designer"
+        ]
+      },
+      {
+        "name": "Web development",
+        "items": [
+          "HTML",
+          "CSS",
+          "Sass",
+          "Tailwind CSS",
+          "JavaScript",
+          "TypeScript",
+          "PHP",
+          "WordPress",
+          "Bricks Builder",
+          "ACF",
+          "WooCommerce",
+          "Divi"
+        ]
+      },
+      {
+        "name": "Apps and data",
+        "items": [
+          "Supabase",
+          "PostgreSQL",
+          "Capacitor",
+          "Tauri"
+        ]
+      },
+      {
+        "name": "Automation and AI",
+        "items": [
+          "n8n",
+          "Make",
+          "OpenAI API",
+          "Claude Code",
+          "Codex",
+          "Gemini",
+          "MCP"
+        ]
+      },
+      {
+        "name": "Infrastructure",
+        "items": [
+          "Linux",
+          "VPS",
+          "Git"
+        ]
+      }
+    ],
+    "educationTitle": "Education",
+    "education": [
+      {
+        "title": "Digital Graphic Design",
+        "place": "Corporación Universitaria Remington, 2009 – 2011"
+      },
+      {
+        "title": "Interface design for websites and apps",
+        "place": "Domestika"
+      },
+      {
+        "title": "Responsive web development with HTML and CSS",
+        "place": "Domestika"
+      },
+      {
+        "title": "Professional Web Design",
+        "place": "Udemy"
+      },
+      {
+        "title": "HTML, CSS and Semantic Web",
+        "place": "LinkedIn Learning"
+      }
+    ]
   }
 }

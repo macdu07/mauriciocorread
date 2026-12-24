@@ -1,0 +1,31 @@
+---
+import ArrowLink from '../ui/ArrowLink.astro';
+import { servicesHref, type getPage, type Locale, type Service } from '@/i18n';
+
+interface Props {
+  capabilities: NonNullable<Awaited<ReturnType<typeof getPage>>['capabilities']>;
+  services: Service[];
+  locale: Locale;
+}
+const { capabilities, services, locale } = Astro.props;
+---
+
+<section data-surface="dark" class="bg-primary text-primary-foreground" aria-labelledby="servicios-titulo">
+  <div class="shell section">
+    <div data-reveal class="flex flex-wrap items-end justify-between gap-6">
+      <h2 id="servicios-titulo" class="max-w-[14ch] text-heading">{capabilities.title}</h2>
+      <p class="max-w-[36ch] text-primary-foreground/75">{capabilities.lead}</p>
+    </div>
+    <ul class="mt-14 border-t border-primary-foreground/20 lg:mt-20">
+      {services.map((service) => (
+        <li data-reveal class="border-b border-primary-foreground/20">
+          <a href={`${servicesHref(locale)}#${service.slug}`} class="group grid gap-x-8 gap-y-2 py-7 md:grid-cols-2 md:items-baseline lg:py-9">
+            <span class="text-[clamp(1.5rem,1.2rem+1.3vw,2.25rem)] leading-tight font-medium tracking-[-0.03em] transition-transform duration-700 ease-soft group-hover:translate-x-2">{service.title}</span>
+            <span class="text-primary-foreground/75 transition-colors duration-500 group-hover:text-primary-foreground">{service.short}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div data-reveal class="mt-12"><ArrowLink href={capabilities.link.href}>{capabilities.link.label}</ArrowLink></div>
+  </div>
+</section>

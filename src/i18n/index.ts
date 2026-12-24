@@ -5,8 +5,8 @@ export type Locale = (typeof locales)[number];
 
 /** Etiquetas menores de interfaz que no pertenecen a ninguna colección. */
 export const ui = {
-  es: { newTab: 'abre en otra pestaña' },
-  en: { newTab: 'opens in a new tab' },
+  es: { newTab: 'abre en otra pestaña', pauseMotion: 'Pausar la animación del fondo' },
+  en: { newTab: 'opens in a new tab', pauseMotion: 'Pause the background animation' },
 } satisfies Record<Locale, Record<string, string>>;
 
 export function toLocale(value: string | undefined): Locale {
@@ -25,8 +25,12 @@ export async function getPage(locale: Locale, slug: string) {
   return entry.data;
 }
 
-export function whatsappHref(number: string, message: string) {
-  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+export type Settings = Awaited<ReturnType<typeof getSettings>>;
+export type Project = Awaited<ReturnType<typeof getProjects>>[number];
+export type Service = Awaited<ReturnType<typeof getServices>>[number];
+
+export function whatsappHref({ contact }: Settings) {
+  return `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappMessage)}`;
 }
 
 export async function getProjects(locale: Locale) {
@@ -43,16 +47,12 @@ export function projectHref(locale: Locale, slug: string) {
   return locale === 'en' ? `/en/projects/${slug}/` : `/proyectos/${slug}/`;
 }
 
-export function projectsHref(locale: Locale) {
-  return locale === 'en' ? '/en/projects/' : '/proyectos/';
+export function servicesHref(locale: Locale) {
+  return locale === 'en' ? '/en/services/' : '/servicios/';
 }
 
-/** Color de lámina de cada proyecto (mismo orden que los carteles del Inicio). */
-export const tones = ['orange', 'turquoise', 'cream', 'gunmetal'] as const;
-export type Tone = (typeof tones)[number];
-export function projectTone(order: number): Tone {
-  const sequence: Tone[] = ['orange', 'turquoise', 'cream', 'gunmetal', 'orange', 'turquoise', 'cream', 'gunmetal'];
-  return sequence[(order - 1) % sequence.length];
+export function projectsHref(locale: Locale) {
+  return locale === 'en' ? '/en/projects/' : '/proyectos/';
 }
 
 export function fill(template: string, values: Record<string, string>) {

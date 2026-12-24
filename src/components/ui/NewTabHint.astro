@@ -1,7 +1,5 @@
 ---
-// Aviso para lectores de pantalla en los enlaces que abren otra pestaña.
-import { toLocale, ui } from '../../i18n';
-const t = ui[toLocale(Astro.currentLocale)];
+import { toLocale, ui } from '@/i18n';
 ---
 
-<span class="visually-hidden"> ({t.newTab})</span>
+<span class="sr-only"> ({ui[toLocale(Astro.currentLocale)].newTab})</span>

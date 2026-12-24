@@ -1,5 +1,7 @@
 # IDEA — Nueva web de Mauricio Correa
 
+> **Documento histórico.** Describe la primera versión («Carteles en movimiento»). Desde el rediseño de diciembre de 2026 rigen [DESIGN.md](DESIGN.md), [PRODUCT.md](PRODUCT.md) y [AGENTS.md](AGENTS.md).
+
 > Documento rector del proyecto. Define la idea, el concepto creativo, el sistema visual y de movimiento, la estructura, el contenido y la arquitectura técnica de la nueva web.
 > Fecha: 20 de octubre de 2026 · Estado: idea aprobada para iniciar la Fase 1.
 

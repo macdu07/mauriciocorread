@@ -1,7 +1,7 @@
 ---
 title: "AutoVenz"
-order: 1
-featured: true
+order: 8
+featured: false
 year: null
 categories: ["Web Design", "Corporate Identity"]
 stack: ["UI/UX Design", "Web Development", "Brand Identity", "Bilingual Site"]

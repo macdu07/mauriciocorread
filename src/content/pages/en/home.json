@@ -1,123 +1,37 @@
 {
   "meta": {
-    "title": "Mauricio Correa — UI/UX design, web development and applied AI",
-    "description": "I design and build websites that are clear, memorable and built to convert, and connect them with AI and automation. More than 10 years of experience."
-  },
-  "preloader": {
-    "edition": "Edition 2026"
+    "title": "Mauricio Correa — UI/UX designer and web developer",
+    "description": "I design and build websites, online stores and apps that make sense right away, and connect them with AI and automation. More than 14 years in digital design."
   },
   "hero": {
-    "nameLines": [
-      "Mauricio",
-      "Correa"
-    ],
-    "title": "I turn ideas into digital experiences.",
-    "lead": "I design and build websites that are clear, memorable and built to convert. Then I connect them with AI and automation so your business works better, even when you're not there.",
+    "title": "I design and build websites your customers understand right away.",
+    "lead": "I'm Mauricio Correa, a UI/UX designer and web developer. I take care of the whole project: the interface, the code and the automations that take repetitive work off your business.",
     "primaryCta": {
       "label": "See projects",
       "href": "/en/projects/"
     },
-    "secondaryCta": {
-      "label": "Let's talk",
-      "href": "#contacto"
-    },
-    "stat": {
-      "value": "10+ years",
-      "label": "building digital solutions for brands and companies."
-    },
-    "stamp": "UI/UX · Web · AI · Brand · 10+ years · ",
-    "scrollHint": "Scroll to enter",
-    "screens": [
-      {
-        "image": "../../../assets/projects/encanto-amatista/cover.webp",
-        "alt": "Encanto Amatista home page",
-        "name": "Encanto Amatista"
-      },
-      {
-        "image": "../../../assets/projects/autovenz/cover.webp",
-        "alt": "AutoVenz home page",
-        "name": "AutoVenz"
-      },
-      {
-        "image": "../../../assets/projects/chanell-clean-co/cover.webp",
-        "alt": "Chanell Clean Co home page",
-        "name": "Chanell Clean Co"
-      }
-    ]
-  },
-  "manifesto": {
-    "folio": "Point of view",
-    "statement": "Design is deciding what deserves to be seen.",
-    "highlight": "deserves to be seen.",
-    "body": "Every project starts with a simple question: what does your customer need to understand in the first few seconds? From there I organize, design, build and automate whatever it takes."
-  },
-  "marquee": [
-    "Design",
-    "Code",
-    "AI",
-    "Automation",
-    "Brand"
-  ],
-  "contact": {
-    "folio": "Your project",
-    "display": "Let's talk",
-    "title": "Have a project in mind?",
-    "body": "Tell me what you want to achieve. Together we'll find the clearest way to bring it to the web and take the repetitive work off your plate.",
-    "ticket": [
-      {
-        "label": "Passenger",
-        "value": "Your brand"
-      },
-      {
-        "label": "Destination",
-        "value": "Your next level"
-      },
-      {
-        "label": "Departure",
-        "value": "Today"
-      },
-      {
-        "label": "Gate",
-        "value": "WhatsApp"
-      }
-    ],
     "whatsappLabel": "Message me on WhatsApp",
-    "emailLabel": "Send an email",
-    "copyLabel": "Copy",
-    "copiedLabel": "Copied"
+    "portraitAlt": "Black and white portrait of Mauricio Correa"
   },
   "work": {
-    "folio": "Selected work",
-    "title": "The work speaks first.",
-    "lead": "Each case connects the business challenge, the design decisions and the real site at work. No hidden steps.",
-    "viewCase": "View case",
-    "visitSite": "Visit site",
-    "dragHint": "Scroll"
-  },
-  "archive": {
-    "folio": "Archive",
-    "title": "More projects",
-    "lead": "An additional selection of interfaces, stores and digital experiences.",
-    "openCase": "Open case",
+    "title": "Selected projects",
+    "lead": "Websites, online stores and a management platform. All of them are live and open to visit.",
     "all": {
       "label": "See all projects",
       "href": "/en/projects/"
     }
   },
   "capabilities": {
-    "folio": "Capabilities",
-    "title": "One idea. Four ways to make it work.",
-    "lead": "Design, development, AI and brand connected so your idea looks right, works better and works for you from day one.",
-    "receives": "What you get",
+    "title": "How I can help",
+    "lead": "I can run the whole project or just the part you need.",
     "link": {
       "label": "See services in detail",
       "href": "/en/services/"
-    },
-    "stamp": "Design · Code · AI · Brand · "
+    }
   },
   "process": {
-    "folio": "Route",
-    "title": "From the first sketch to the published site.",
+    "title": "How I work",
+    "image": "../../../assets/ambient/proceso.webp",
     "steps": [
       {
         "title": "Discover",
@@ -129,76 +43,26 @@
       },
       {
         "title": "Build",
-        "body": "Fast, responsive development that is easy to manage, using the technology that best fits your project."
+        "body": "Fast development that is easy to manage, using the technology that best fits your project."
       },
       {
         "title": "Launch",
-        "body": "Publishing, final testing and ongoing support so your site and your automations keep growing."
+        "body": "Final testing, publishing and ongoing support so your site keeps growing."
       }
     ]
   },
-  "stats": {
-    "folio": "Numbers",
-    "items": [
-      {
-        "value": 10,
-        "prefix": "+",
-        "label": "years designing and building for the web."
-      },
-      {
-        "value": 9,
-        "label": "published projects in this portfolio."
-      },
-      {
-        "value": 4,
-        "label": "connected capabilities: design, development, AI and brand."
-      }
-    ]
-  },
-  "about": {
-    "folio": "About",
-    "title": "Hi, I'm Mauricio Correa.",
-    "body": [
-      "A graphic and web designer with more than a decade turning ideas into digital experiences that look good and work even better.",
-      "Today I bring artificial intelligence and automation into that craft: your brand tells its story clearly and your website works for you, with fewer manual tasks and more time for what matters."
-    ],
-    "principles": [
-      {
-        "title": "Creative innovation",
-        "body": "Original ideas and the right technology, AI included, to make your brand stand out."
-      },
-      {
-        "title": "User experience",
-        "body": "Intuitive, easy-to-use web design for smooth navigation."
-      },
-      {
-        "title": "Tailored solutions",
-        "body": "Solutions that reflect each client's identity and values."
-      },
-      {
-        "title": "Quality and detail",
-        "body": "Careful attention to every detail for a flawless result."
-      }
-    ],
-    "toolsTitle": "Craft guide",
-    "tools": [
-      "UI/UX",
-      "Web design",
-      "Web development",
-      "E-commerce",
-      "Applied AI",
-      "Automation",
-      "Corporate identity",
-      "Graphic design"
-    ],
+  "career": {
+    "title": "From print to the web",
+    "body": "I started in graphic and product design, led a design and development team, and today I work independently with brands in Colombia and the United States.",
     "link": {
-      "label": "Learn more",
+      "label": "See my experience",
       "href": "/en/about/"
-    },
-    "cards": {
-      "palette": "Brand",
-      "type": "Type",
-      "code": "Code"
     }
+  },
+  "contact": {
+    "title": "Have a project in mind?",
+    "body": "Tell me what your business does and what you want to achieve. That is enough to get started.",
+    "whatsappLabel": "Message me on WhatsApp",
+    "emailLabel": "Send an email"
   }
 }

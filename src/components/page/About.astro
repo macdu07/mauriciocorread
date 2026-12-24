@@ -1,0 +1,85 @@
+---
+import { Picture } from 'astro:assets';
+import portrait from '@/assets/mauricio-correa.webp';
+import ArrowLink from '../ui/ArrowLink.astro';
+import Facts from '../ui/Facts.astro';
+import type { getPage } from '@/i18n';
+
+interface Props {
+  about: NonNullable<Awaited<ReturnType<typeof getPage>>['aboutPage']>;
+  portraitAlt: string;
+}
+const { about: t, portraitAlt } = Astro.props;
+---
+
+<div class="shell grid gap-x-12 gap-y-12 md:grid-cols-12">
+  <div data-reveal class="md:col-span-5">
+    <Picture src={portrait} alt={portraitAlt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 640, 1080]} sizes="(min-width: 768px) 38vw, 90vw" loading="eager" class="aspect-square w-full rounded-lg object-cover" />
+  </div>
+  <div class="md:col-span-7 lg:col-span-6 lg:col-start-7">
+    <div data-reveal class="space-y-5 text-lead">
+      {t.story.map((text) => <p>{text}</p>)}
+    </div>
+    <div class="mt-10"><Facts facts={t.facts} /></div>
+  </div>
+</div>
+
+<section class="shell pt-[clamp(5rem,3rem+7vw,9rem)]" aria-labelledby="criterio-titulo">
+  <div class="grid gap-x-12 gap-y-8 border-t pt-14 md:grid-cols-12 lg:pt-20">
+    <div class="md:col-span-6">
+      <h2 data-reveal id="criterio-titulo" class="text-heading">{t.approach.title}</h2>
+      {t.approach.image && (
+        <div data-reveal style="--i:1" class="mt-8 lg:mt-12">
+          <Picture src={t.approach.image} alt="" quality={75} formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 640, 960, 1280]} sizes="(min-width: 1344px) 600px, (min-width: 768px) 45vw, 92vw" class="aspect-[3/2] w-full rounded-lg object-cover" />
+        </div>
+      )}
+    </div>
+    <div data-reveal class="space-y-5 text-lead md:col-span-6">
+      {t.approach.body.map((text) => <p>{text}</p>)}
+      <p class="pt-3 text-base"><ArrowLink href={t.approach.link.href}>{t.approach.link.label}</ArrowLink></p>
+    </div>
+  </div>
+</section>
+
+<section class="shell section" aria-labelledby="experiencia-titulo">
+  <h2 data-reveal id="experiencia-titulo" class="text-heading">{t.experienceTitle}</h2>
+  <ol class="mt-12 border-b lg:mt-16">
+    {t.experience.map((job) => (
+      <li data-reveal class="grid gap-x-8 gap-y-3 border-t py-8 md:grid-cols-12 lg:py-10">
+        <p class="text-muted-foreground tabular-nums md:col-span-2">{job.period}</p>
+        <div class="md:col-span-5">
+          <h3 class="text-title font-medium">{job.role}</h3>
+          {job.company && <p class="mt-1 text-muted-foreground">{job.company}</p>}
+        </div>
+        <p class="max-w-[52ch] text-muted-foreground md:col-span-5">{job.body}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<div class="bg-card">
+  <div class="shell section grid gap-x-12 gap-y-20 lg:grid-cols-2">
+    <section aria-labelledby="herramientas-titulo">
+      <h2 data-reveal id="herramientas-titulo" class="text-heading">{t.skillsTitle}</h2>
+      <dl class="mt-10 border-b">
+        {t.skills.map((group) => (
+          <div data-reveal class="grid gap-x-6 gap-y-1 border-t py-5 sm:grid-cols-[11rem_1fr]">
+            <dt class="font-medium">{group.name}</dt>
+            <dd class="text-muted-foreground">{group.items.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    <section aria-labelledby="formacion-titulo">
+      <h2 data-reveal id="formacion-titulo" class="text-heading">{t.educationTitle}</h2>
+      <ul class="mt-10 border-b">
+        {t.education.map((item) => (
+          <li data-reveal class="border-t py-5">
+            <p class="font-medium">{item.title}</p>
+            <p class="text-muted-foreground">{item.place}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</div>
