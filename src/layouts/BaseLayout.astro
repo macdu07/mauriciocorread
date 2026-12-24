@@ -71,11 +71,12 @@ const langHref = locale === 'en' ? alternate.es : alternate.en;
           var menu = document.getElementById('menu');
           if (menu && menu.matches(':popover-open')) menu.hidePopover();
         });
-        // «Volver a proyectos» regresa por el historial si se llegó desde ahí: misma posición y misma animación.
+        // «Volver a proyectos» regresa por el historial si la página anterior de esta pestaña es el índice.
         addEventListener('click', function (e) {
           var link = e.target.closest && e.target.closest('a[data-back]');
           if (!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-          if (document.referrer.split('#')[0] !== link.href.split('#')[0]) return;
+          var nav = window.navigation, prev = nav && nav.currentEntry && nav.entries()[nav.currentEntry.index - 1];
+          if (!prev || !prev.url || prev.url.split('#')[0] !== link.href.split('#')[0]) return;
           e.preventDefault();
           history.back();
         });
