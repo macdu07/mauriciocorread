@@ -23,6 +23,15 @@ const { about: t, portraitAlt } = Astro.props;
   </div>
 </div>
 
+<section class="shell pt-[clamp(5rem,3rem+7vw,9rem)]" aria-labelledby="criterio-titulo">
+  <div class="grid gap-x-12 gap-y-8 border-t pt-14 md:grid-cols-12 lg:pt-20">
+    <h2 data-reveal id="criterio-titulo" class="text-heading md:col-span-6">{t.approach.title}</h2>
+    <div data-reveal class="space-y-5 text-lead md:col-span-6">
+      {t.approach.body.map((text) => <p>{text}</p>)}
+    </div>
+  </div>
+</section>
+
 <section class="shell section" aria-labelledby="experiencia-titulo">
   <h2 data-reveal id="experiencia-titulo" class="text-heading">{t.experienceTitle}</h2>
   <ol class="mt-12 border-b lg:mt-16">

@@ -37,6 +37,7 @@ Cada archivo de `src/content/settings/` describe la navegación, el contacto y e
 ## Trayectoria (`pages/<idioma>/about.json`)
 
 - `facts`: las tres cifras. También se muestran en Inicio.
+- `approach`: título y párrafos sobre cómo trabaja con IA.
 - `experience`: un bloque por etapa con `period`, `role`, `company` (puede ir vacío) y `body`. La más reciente va primero.
 - `skills`: grupos de herramientas. Es el único lugar del sitio donde se nombran.
 - `education`: estudios y cursos terminados.
