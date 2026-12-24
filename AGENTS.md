@@ -13,8 +13,6 @@ Documentos rectores (leer antes de cambiar algo relevante):
 | `DESIGN.md` | Sistema de diseño vigente: color, tipografía, composición y movimiento. |
 | `PRODUCT.md` | Verdad de producto: usuarios, propósito, compromisos de marca, evidencia disponible. |
 | `odd/tasks/rediseno-2026.md` | Alcance, decisiones y estado del rediseño de diciembre de 2026. |
-| `IDEA.md` | Histórico: concepto «Carteles en movimiento» de la primera versión. No rige el diseño actual. |
-| `.impeccable/` | Histórico: brief y contrato visual de la primera versión. No rige el diseño actual. |
 
 ## Stack
 

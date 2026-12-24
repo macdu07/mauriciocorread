@@ -46,6 +46,7 @@ Entrega: `ask-on-risk`. Commits autorizados por Mauricio el 2026-12-23; push de 
 - 2026-12-24, Mauricio: «En el footer, el link de Volver arriba, ponle un icono tambien por favor».
 - Revisión nativa de `3dbf0de` a `cda7bee` (riesgo y fiabilidad), autorizada por Mauricio: aprobada tras una corrección, `c52101b`: «Volver a proyectos» no hacía nada en una pestaña nueva. Aviso no bloqueante, corregido aparte: sin caché de retroceso, las tarjetas estaban invisibles al volver. Ambos reproducidos antes de corregir.
 - Mauricio (2026-12-24): «Si, me gustan mucho los cotones y lo demas». Revisión nativa de `6c3e3fa` a `f0ac3ba`, autorizada: aprobada. Un aviso no bloqueante, corregido aparte: el texto de los botones desaparecía al imprimir.
-- Pendiente: fusión y despliegue.
+- Pull request 1 fusionado en `main` el 2026-12-24 (`f797dde`), a petición de Mauricio; ramas borradas.
+- Mauricio (2026-12-24): «eliminar elemento que no se usen en este nuevo sitio que se usaba en el aterior» y «borra IDEA.md, .impeccable y el script, conserva las notas». Las notas son los `.webp.json` con el origen de cada captura. Siguen en el historial de Git.
 
 Risk: item 5 (dependencias nuevas y CSP del despliegue)

@@ -13,9 +13,7 @@ Bilingüe: español por defecto (`/`) e inglés (`/en`). Reemplaza a maurouix.co
 | [AGENTS.md](AGENTS.md) | Reglas de contenido, marca, movimiento y calidad mínima antes de dar algo por terminado. |
 | [PRODUCT.md](PRODUCT.md) | Verdad de producto: usuarios, propósito, compromisos de marca y evidencia disponible. |
 | [DESIGN.md](DESIGN.md) | Sistema de diseño vigente. |
-| [IDEA.md](IDEA.md) | Histórico: concepto de la primera versión. |
 | [docs/CONTENIDO.md](docs/CONTENIDO.md) | Cómo editar textos, imágenes y proyectos en español e inglés. |
-| `.impeccable/` | Histórico: brief visual de la primera versión. |
 
 ## Stack
 

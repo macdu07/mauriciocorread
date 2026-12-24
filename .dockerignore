@@ -4,7 +4,6 @@ dist
 .git
 .github
 .claude
-.impeccable
 .DS_Store
 .env*
 docs
