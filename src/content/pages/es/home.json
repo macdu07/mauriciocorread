@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Mauricio Correa — Diseñador UI/UX y desarrollador web",
-    "description": "Diseño y construyo sitios web, tiendas y aplicaciones que se entienden a la primera, y los conecto con IA y automatización. Más de 14 años en diseño digital."
+    "title": "Mauricio Correa — Diseñador web UI/UX y desarrollador web",
+    "description": "Diseño y construyo páginas web, tiendas online y aplicaciones que se entienden a la primera, y las conecto con IA y automatización. Más de 14 años en diseño digital."
   },
   "hero": {
     "title": "Diseño y construyo sitios web que tu cliente entiende a la primera.",
-    "lead": "Soy Mauricio Correa, diseñador UI/UX y desarrollador web. Me encargo del proyecto completo: la interfaz, el código y las automatizaciones que le quitan trabajo repetitivo a tu negocio.",
+    "lead": "Soy Mauricio Correa, diseñador web UI/UX y desarrollador. Me encargo del proyecto completo: la interfaz, el código y las automatizaciones que le quitan trabajo repetitivo a tu negocio.",
     "primaryCta": {
       "label": "Ver proyectos",
       "href": "/proyectos/"
@@ -15,7 +15,7 @@
   },
   "work": {
     "title": "Proyectos seleccionados",
-    "lead": "Sitios, tiendas en línea y una plataforma de gestión. Todos están publicados y se pueden visitar.",
+    "lead": "Páginas web, tiendas online y una plataforma de gestión. Todas están publicadas y se pueden visitar.",
     "all": {
       "label": "Ver todos los proyectos",
       "href": "/proyectos/"

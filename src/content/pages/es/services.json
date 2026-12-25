@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "Servicios: diseño UI/UX, web e IA — Mauricio Correa",
-    "description": "Diseño UI/UX, desarrollo de sitios web y tiendas, IA y automatización, e imagen corporativa: cuatro capacidades conectadas para que tu marca trabaje por ti."
+    "title": "Diseño de páginas web y tiendas online — Mauricio Correa",
+    "description": "Páginas web, tiendas online, diseño UI/UX, automatización con IA e imagen corporativa. Trabajo desde Medellín para clientes de Colombia y Estados Unidos."
   },
   "servicesPage": {
-    "title": "Diseño, desarrollo, IA y marca en un mismo proyecto.",
+    "title": "Diseño web, desarrollo, IA y marca en un mismo proyecto.",
     "lead": "Puedes contratar una sola parte o el proyecto completo. En ambos casos trabajas directamente conmigo.",
     "forWho": "Para quién es",
     "receives": "Lo que recibes",
@@ -13,7 +13,15 @@
     "faq": [
       {
         "q": "¿Trabajas con clientes fuera de Colombia?",
-        "a": "Sí. He trabajado con marcas en Colombia y en Estados Unidos, y todo el proceso se puede hacer en remoto."
+        "a": "Sí. Trabajo desde Medellín y he trabajado con marcas en Colombia y en Estados Unidos. Todo el proceso se puede hacer en remoto. En inglés atiendo por chat; las llamadas son en español."
+      },
+      {
+        "q": "¿Puedes mejorar la página web que ya tengo?",
+        "a": "Sí. Reviso qué no se está entendiendo, rediseño la estructura y la interfaz, y la vuelvo a construir si hace falta. Si solo necesitas una parte, trabajamos esa parte."
+      },
+      {
+        "q": "¿Puedes hacer mi sitio en español e inglés?",
+        "a": "Sí. Este sitio está en los dos idiomas, y también los que construí para AutoVenz y Hacienda Adrenalina."
       },
       {
         "q": "¿Podré actualizar mi sitio yo mismo?",

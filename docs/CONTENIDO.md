@@ -44,6 +44,8 @@ Cada archivo de `src/content/settings/` describe la navegación, el contacto y e
 
 ## Proyectos (`projects/<idioma>/<slug>.md`)
 
+- `kind`: qué es el proyecto, en minúscula y en pocas palabras («tienda online de joyería»). Completa el título de la página en Google y al compartir, y acompaña al nombre en Servicios.
+- `description`: texto para Google y para compartir; no se ve en la página. Unos 150 caracteres.
 - `order`: posición en el índice. El primero se muestra a todo el ancho.
 - `featured`: aparece en Inicio. Funciona mejor con cinco (uno grande y cuatro en parejas).
 - `credit`: nota de contexto que se muestra en la ficha.

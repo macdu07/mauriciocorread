@@ -101,6 +101,8 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      // Qué es el proyecto, en minúscula: completa el título de la página («Encanto Amatista: tienda online de joyería»).
+      kind: z.string(),
       order: z.number(),
       featured: z.boolean(),
       year: z.number().nullable(),

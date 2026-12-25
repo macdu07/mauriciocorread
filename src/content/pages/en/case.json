@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "{title} — A project by Mauricio Correa",
+    "title": "{title}: {kind} — Mauricio Correa",
     "description": "{description}"
   },
   "case": {

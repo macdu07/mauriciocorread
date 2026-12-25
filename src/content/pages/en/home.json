@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Mauricio Correa — UI/UX designer and web developer",
+    "title": "Mauricio Correa — UI/UX web designer and web developer",
     "description": "I design and build websites, online stores and apps that make sense right away, and connect them with AI and automation. More than 14 years in digital design."
   },
   "hero": {
     "title": "I design and build websites your customers understand right away.",
-    "lead": "I'm Mauricio Correa, a UI/UX designer and web developer. I take care of the whole project: the interface, the code and the automations that take repetitive work off your business.",
+    "lead": "I'm Mauricio Correa, a UI/UX web designer and developer. I take care of the whole project: the interface, the code and the automations that take repetitive work off your business.",
     "primaryCta": {
       "label": "See projects",
       "href": "/en/projects/"

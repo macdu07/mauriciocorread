@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "Services: UI/UX design, web and AI — Mauricio Correa",
-    "description": "UI/UX design, website and store development, AI and automation, and corporate identity: four connected capabilities so your brand works for you."
+    "title": "Web design and online store services — Mauricio Correa",
+    "description": "Websites, online stores, UI/UX design, AI automation and corporate identity. I work from Medellín, Colombia, with clients in Colombia and the US."
   },
   "servicesPage": {
-    "title": "Design, development, AI and brand in one project.",
+    "title": "Web design, development, AI and brand in one project.",
     "lead": "You can hire me for one part or for the whole project. Either way, you work directly with me.",
     "forWho": "Who it's for",
     "receives": "What you get",
@@ -12,8 +12,16 @@
     "faqTitle": "Frequently asked questions",
     "faq": [
       {
-        "q": "Do you work with clients outside Colombia?",
-        "a": "Yes. I've worked with brands in Colombia and the United States, and the whole process can be done remotely."
+        "q": "Do you work with clients in the United States?",
+        "a": "Yes. I work from Medellín, Colombia, and I've worked with brands in the United States and Colombia. The whole process can be done remotely. I can chat in English; calls are in Spanish."
+      },
+      {
+        "q": "Can you improve the website I already have?",
+        "a": "Yes. I look at what people aren't understanding, redesign the structure and the interface, and rebuild it if needed. If you only need one part, we work on that part."
+      },
+      {
+        "q": "Can you build my site in English and Spanish?",
+        "a": "Yes. This site is in both languages, and so are the ones I built for AutoVenz and Hacienda Adrenalina."
       },
       {
         "q": "Will I be able to update my site myself?",

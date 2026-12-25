@@ -18,7 +18,7 @@ export async function getStaticPaths() {
 const { project, next } = Astro.props;
 const page = await getPage(LOCALE, 'case');
 const settings = await getSettings(LOCALE);
-const vars = { title: project.title, summary: project.summary, description: project.description };
+const vars = { title: project.title, kind: project.kind, summary: project.summary, description: project.description };
 const meta = { title: fill(page.meta.title, vars), description: fill(page.meta.description, vars) };
 const image = await projectShareImage(project);
 const jsonLd = caseJsonLd(project, settings, LOCALE, Astro.site!, new URL(Astro.url.pathname, Astro.site), image);

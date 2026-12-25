@@ -1,5 +1,6 @@
 ---
 title: "Obrixor"
+kind: "waterproofing business software"
 order: 1
 featured: true
 year: null

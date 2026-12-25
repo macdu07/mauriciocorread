@@ -1,5 +1,6 @@
 ---
 title: "X Sports Helmets"
+kind: "online helmet store"
 order: 13
 featured: false
 year: null
@@ -15,5 +16,5 @@ mobile: "../../../assets/projects/xsports-helmets/mobile.webp"
 credit: "Built while working at Naikka"
 project: "X Sports is a brand of helmets and protective accessories for urban, everyday riders, with the motto \"Protection for the everyday rider\". Its catalog includes helmets in many variations, focused on affordable pricing and attractive design. I built this project while working as a web developer at Naikka."
 challenge: "Design an online store that positioned the brand as an affordable option without losing perceived quality. A catalog with many variations per product needed interactive galleries and intuitive selectors to help people choose the right helmet."
-built: ["Product carousels with optimized touch navigation", "Variation galleries with zoom and interactive tooltips per product", "Variation selectors with a real-time visual preview", "Modern palette with vibrant purple (#720eec) as the brand accent", "Saira Condensed in several weights for a clear visual hierarchy", "Custom modules adapted to the gear catalog", "Lazy loading and image optimization for mobile performance", "Responsive design with an adaptive product gallery grid"]
+built: ["Product carousels with optimized touch navigation", "Galleries with zoom and on-screen hints for each variation", "Variation selectors with a real-time visual preview", "Modern palette with vibrant purple as the brand accent", "Condensed type in several weights to organize information", "Custom modules adapted to the gear catalog", "Images optimized to load fast on mobile", "Product gallery that adapts to any screen"]
 ---

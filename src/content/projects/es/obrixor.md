@@ -1,5 +1,6 @@
 ---
 title: "Obrixor"
+kind: "software para empresas de impermeabilización"
 order: 1
 featured: true
 year: null
