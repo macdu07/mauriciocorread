@@ -24,6 +24,11 @@ const image: ShareImage = pageImage ?? { src: `/og/${locale}.png`, width: 1200, 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const homeHref = locale === 'en' ? '/en/' : '/';
 const langHref = locale === 'en' ? alternate.es : alternate.en;
+// El navegador pide la página al detenerse en un enlace: al hacer clic ya está descargada.
+// Si se edita, actualizar su hash en security-headers.conf (`pnpm build` lo comprueba).
+const speculationRules = {
+  prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/cdn-cgi/*' } }] }, eagerness: 'moderate' }],
+};
 ---
 
 <!doctype html>
@@ -46,7 +51,7 @@ const langHref = locale === 'en' ? alternate.es : alternate.en;
     <meta name="theme-color" content="#FEFDFB" />
     <!-- El primer pintado espera al documento: así la transición encuentra su destino ya colocado. -->
     <link rel="expect" href="#pie" blocking="render" />
-    <!-- Subir ?v= al cambiar los iconos: los navegadores guardan el anterior hasta 4 horas. -->
+    <!-- Subir ?v= al cambiar los iconos: los navegadores guardan el anterior hasta un día. -->
     <link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="96x96" />
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
@@ -64,8 +69,9 @@ const langHref = locale === 'en' ? alternate.es : alternate.en;
     <meta property="og:image:alt" content={image.alt} />
     <meta name="twitter:card" content="summary_large_image" />
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+    <script is:inline type="speculationrules" set:html={JSON.stringify(speculationRules)} />
     <script is:inline>
-      // Único script del sitio. Si se edita, actualizar su hash en security-headers.conf.
+      // Único script ejecutable del sitio. Si se edita, actualizar su hash en security-headers.conf.
       (function () {
         // Al salir se cierra el menú: si no, «Atrás» devolvería la página con el menú abierto.
         addEventListener('pagehide', function () {
@@ -107,11 +113,14 @@ const langHref = locale === 'en' ? alternate.es : alternate.en;
     </script>
   </head>
   <body>
+    {/* Cloudflare cambia los correos por enlaces a /cdn-cgi/ que dan 404; estas marcas lo evitan. */}
+    <!--email_off-->
     <a href="#contenido" class="sr-only z-60 rounded-full bg-primary text-primary-foreground focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:px-5 focus:py-3">{settings.skipLink}</a>
     <Header settings={settings} homeHref={homeHref} langHref={langHref} />
     <main id="contenido" tabindex="-1" class="outline-none">
       <slot />
     </main>
     <Footer settings={settings} langHref={langHref} />
+    <!--/email_off-->
   </body>
 </html>

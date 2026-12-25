@@ -39,7 +39,7 @@ El sitio queda en <http://localhost:4321>.
 | Comando | Qué hace |
 |---|---|
 | `pnpm dev` | Servidor de desarrollo en `localhost:4321`. |
-| `pnpm build` | Build estático en `dist/`. Debe terminar sin errores. |
+| `pnpm build` | Build estático en `dist/` y comprobación de que la CSP autoriza los scripts en línea. Debe terminar sin errores. |
 | `pnpm preview` | Sirve el build generado para revisarlo tal como irá a producción. |
 | `pnpm check` | Verificación de tipos de Astro. |
 | `pnpm og` | Regenera las imágenes para compartir (necesita Google Chrome). |
