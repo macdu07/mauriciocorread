@@ -13,6 +13,7 @@ Documentos rectores (leer antes de cambiar algo relevante):
 | `DESIGN.md` | Sistema de diseño vigente: color, tipografía, composición y movimiento. |
 | `PRODUCT.md` | Verdad de producto: usuarios, propósito, compromisos de marca, evidencia disponible. |
 | `odd/tasks/rediseno-2026.md` | Alcance, decisiones y estado del rediseño de diciembre de 2026. |
+| `odd/tasks/seo-rendimiento-2026.md` | Alcance, decisiones y estado de las mejoras de SEO y rendimiento. |
 
 ## Stack
 
@@ -30,7 +31,7 @@ Documentos rectores (leer antes de cambiar algo relevante):
 
 ```bash
 pnpm dev       # servidor de desarrollo (http://localhost:4321)
-pnpm build     # build estático en dist/
+pnpm build     # build estático en dist/ y comprobación de la CSP
 pnpm preview   # sirve el build
 pnpm check     # verificación de tipos de Astro
 ```
@@ -79,7 +80,8 @@ src/
 - Suave y escaso: solo los gestos descritos en `DESIGN.md`. No añadir librerías de animación.
 - Animar solo `transform`, `opacity`, `clip-path`, trazos SVG y color. El contenido es visible sin JS.
 - Respetar siempre `prefers-reduced-motion`. Todo movimiento continuo debe poder pausarse.
-- Si cambia el script en línea de `BaseLayout.astro`, actualizar su hash en `security-headers.conf`.
+- Lo que se ve al cargar lleva `data-reveal="load"`; lo demás, `data-reveal`.
+- Si cambia alguno de los dos scripts en línea de `BaseLayout.astro` (movimiento y reglas de precarga), actualizar su hash en `security-headers.conf`. La CSP está activa y `pnpm build` falla si no coinciden.
 
 ## Calidad mínima antes de dar algo por terminado
 

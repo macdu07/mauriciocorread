@@ -46,7 +46,8 @@ Bilingual: Spanish (default, `/`) and English (`/en`). Replaces maurouix.com ("M
 - Project cover images on maurouix.com.
 - Obrixor (obrixor.com, formerly Ascend Suite): management platform designed and built by Mauricio alone, with AI (confirmed by him on 2026-12-23); public and on sale. Case copy approved by Mauricio on 2026-12-23.
 - Career history, tools and education from his CV (`Docs/CV-Diseno-fuente/cv.html`): 14+ years in digital design, 6+ in web development, 60+ sites, stores and landing pages delivered.
-- No testimonials, client counts, or result metrics exist. Never fabricate them.
+- Mauricio designed and built all 13 projects (confirmed by him on 2026-12-25). He offers chatbots, automation and AI services to clients. In English he works by chat only; calls are in Spanish.
+- No testimonials, client counts, or result metrics exist. Never fabricate them. The site does not talk about prices (his decision, 2026-12-25).
 
 ## Product Principles
 
