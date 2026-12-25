@@ -8,6 +8,7 @@ import Services from '@/components/sections/Services.astro';
 import Work from '@/components/sections/Work.astro';
 import { getPage, getProjects, getServices, getSettings, toLocale } from '@/i18n';
 import { homeJsonLd } from '@/lib/jsonld';
+import { portraitSrc } from '@/lib/share-image';
 
 const locale = toLocale(Astro.currentLocale);
 const page = await getPage(locale, 'home');
@@ -17,7 +18,7 @@ const projects = await getProjects(locale);
 const services = await getServices(locale);
 ---
 
-<BaseLayout title={page.meta.title} description={page.meta.description} jsonLd={homeJsonLd(settings, locale, Astro.site!)}>
+<BaseLayout title={page.meta.title} description={page.meta.description} jsonLd={homeJsonLd(settings, page.meta.title, locale, Astro.site!, await portraitSrc())}>
   <Hero hero={page.hero!} settings={settings} />
   <Work work={page.work!} projects={projects} locale={locale} />
   <Services capabilities={page.capabilities!} services={services} locale={locale} />

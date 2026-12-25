@@ -3,15 +3,19 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import About from '@/components/page/About.astro';
 import PageIntro from '@/components/page/PageIntro.astro';
 import Contact from '@/components/sections/Contact.astro';
-import { getPage, toLocale } from '@/i18n';
+import { getPage, getSettings, toLocale } from '@/i18n';
+import { aboutJsonLd } from '@/lib/jsonld';
+import { portraitSrc } from '@/lib/share-image';
 
 const locale = toLocale(Astro.currentLocale);
 const page = await getPage(locale, 'about');
 const home = await getPage(locale, 'home');
+const settings = await getSettings(locale);
 const t = page.aboutPage!;
+const jsonLd = aboutJsonLd(page, settings, locale, Astro.site!, new URL(Astro.url.pathname, Astro.site), await portraitSrc());
 ---
 
-<BaseLayout title={page.meta.title} description={page.meta.description} alternate={{ es: '/sobre-mi/', en: '/en/about/' }}>
+<BaseLayout title={page.meta.title} description={page.meta.description} alternate={{ es: '/sobre-mi/', en: '/en/about/' }} jsonLd={jsonLd}>
   <PageIntro title={t.title} lead={t.lead} />
   <About about={t} portraitAlt={home.hero!.portraitAlt} />
   <div class="pt-[clamp(5rem,3rem+7vw,9rem)]"><Contact /></div>

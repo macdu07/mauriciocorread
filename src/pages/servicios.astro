@@ -4,16 +4,18 @@ import Faq from '@/components/page/Faq.astro';
 import PageIntro from '@/components/page/PageIntro.astro';
 import ServicesList from '@/components/page/ServicesList.astro';
 import Contact from '@/components/sections/Contact.astro';
-import { getPage, getProjects, getServices, toLocale } from '@/i18n';
+import { getPage, getProjects, getServices, getSettings, toLocale } from '@/i18n';
+import { sectionJsonLd } from '@/lib/jsonld';
 
 const locale = toLocale(Astro.currentLocale);
 const page = await getPage(locale, 'services');
 const services = await getServices(locale);
 const projects = await getProjects(locale);
+const settings = await getSettings(locale);
 const t = page.servicesPage!;
 ---
 
-<BaseLayout title={page.meta.title} description={page.meta.description} alternate={{ es: '/servicios/', en: '/en/services/' }}>
+<BaseLayout title={page.meta.title} description={page.meta.description} alternate={{ es: '/servicios/', en: '/en/services/' }} jsonLd={sectionJsonLd(settings, locale, Astro.site!, new URL(Astro.url.pathname, Astro.site))}>
   <PageIntro title={t.title} lead={t.lead} />
   <ServicesList services={services} projects={projects} labels={t} locale={locale} />
   <Faq title={t.faqTitle} items={t.faq} />

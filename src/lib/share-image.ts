@@ -5,6 +5,7 @@
  */
 
 import { getImage } from 'astro:assets';
+import portrait from '../assets/mauricio-correa.webp';
 import type { getProjects } from '../i18n';
 
 type Project = Awaited<ReturnType<typeof getProjects>>[number];
@@ -16,4 +17,9 @@ export async function projectShareImage(project: Project): Promise<ShareImage> {
   const height = 630;
   const img = await getImage({ src: project.cover, width, height, fit: 'cover', position: 'top', format: 'jpg', quality: 80 });
   return { src: img.src, width, height, alt: `${project.title} — ${project.summary}` };
+}
+
+/** Retrato para los datos estructurados. */
+export async function portraitSrc() {
+  return (await getImage({ src: portrait, width: 1080, format: 'webp' })).src;
 }
