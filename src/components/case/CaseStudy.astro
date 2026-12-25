@@ -28,10 +28,10 @@ const shadow = 'shadow-[0_30px_80px_-36px_rgb(29_39_48/0.5)]';
     </a>
     <div class="mt-8 flex flex-wrap items-end justify-between gap-8 lg:mt-12">
       <div>
-        <h1 data-reveal class="text-display">{p.title}</h1>
-        <p data-reveal style="--i:1" class="mt-6 max-w-[42ch] text-lead text-muted-foreground">{p.summary}</p>
+        <h1 data-reveal="load" class="text-display">{p.title}</h1>
+        <p data-reveal="load" style="--i:1" class="mt-6 max-w-[42ch] text-lead text-muted-foreground">{p.summary}</p>
       </div>
-      <div data-reveal style="--i:2" class="flex flex-wrap items-center gap-3">
+      <div data-reveal="load" style="--i:2" class="flex flex-wrap items-center gap-3">
         <ButtonLink href={p.url} variant="accent" external>{t.visit}</ButtonLink>
         {p.figma && <ButtonLink href={p.figma} variant="outline" external>{t.figma}</ButtonLink>}
       </div>
@@ -41,7 +41,7 @@ const shadow = 'shadow-[0_30px_80px_-36px_rgb(29_39_48/0.5)]';
   <div class="shell mt-12 lg:mt-16">
     <div class="overflow-hidden rounded-xl bg-card p-[4%] pb-0">
       <div class:list={['overflow-hidden rounded-t-md', shadow]} style={`view-transition-name: cover-${p.slug}`}>
-        <Picture src={p.cover} alt={`${p.title}: ${p.summary}`} formats={['avif', 'webp']} fallbackFormat="webp" widths={[800, 1200, 1920]} sizes="(min-width: 1344px) 1150px, 90vw" loading="eager" fetchpriority="high" class="block w-full" />
+        <Picture src={p.cover} alt={`${p.title}, ${p.kind}`} formats={['avif', 'webp']} fallbackFormat="webp" widths={[800, 1200, 1920]} sizes="(min-width: 1344px) 1150px, 85vw" loading="eager" fetchpriority="high" class="block w-full" />
       </div>
     </div>
   </div>
@@ -75,10 +75,10 @@ const shadow = 'shadow-[0_30px_80px_-36px_rgb(29_39_48/0.5)]';
 
   <div class="shell grid gap-6 md:grid-cols-[1fr_minmax(0,30%)] lg:gap-8">
     <div data-reveal class="grid place-items-center overflow-hidden rounded-xl bg-card p-[6%]">
-      <Picture src={p.detail} alt={fill(t.desktopAlt, { title: p.title })} formats={['avif', 'webp']} fallbackFormat="webp" widths={[640, 1000, 1600]} sizes="(min-width: 768px) 58vw, 84vw" class={`block w-full rounded-md ${shadow}`} />
+      <Picture src={p.detail} alt={fill(t.desktopAlt, { title: p.title })} formats={['avif', 'webp']} fallbackFormat="webp" widths={[640, 1000, 1600]} sizes="(min-width: 1344px) 741px, (min-width: 768px) 55vw, 80vw" class={`block w-full rounded-md ${shadow}`} />
     </div>
     <div data-reveal style="--i:1" class="grid place-items-center overflow-hidden rounded-xl bg-card p-[12%] md:p-[14%]">
-      <Picture src={p.mobile} alt={fill(t.mobileAlt, { title: p.title })} formats={['avif', 'webp']} fallbackFormat="webp" widths={[320, 560]} sizes="(min-width: 768px) 22vw, 60vw" class={`mx-auto block w-full max-w-72 rounded-lg ${shadow}`} />
+      <Picture src={p.mobile} alt={fill(t.mobileAlt, { title: p.title })} formats={['avif', 'webp']} fallbackFormat="webp" widths={[320, 560, 720]} sizes="(min-width: 1344px) 270px, (min-width: 768px) 20vw, 60vw" class={`mx-auto block w-full max-w-72 rounded-lg ${shadow}`} />
     </div>
   </div>
 

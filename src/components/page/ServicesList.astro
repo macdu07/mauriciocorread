@@ -12,19 +12,21 @@ const { services, projects, labels, locale } = Astro.props;
 ---
 
 <div class="shell">
-  {services.map((service) => {
+  {services.map((service, i) => {
+    // El primer servicio asoma en la primera pantalla: entra sin esperar al script y su imagen tiene prioridad.
+    const first = i === 0;
     const related = (service.related ?? []).map((slug) => projects.find((p) => p.slug === slug)).filter((p): p is Project => !!p);
     return (
       <section id={service.slug} aria-labelledby={`${service.slug}-titulo`} class="grid gap-x-12 gap-y-8 border-t py-14 lg:grid-cols-12 lg:py-20">
         <div class="lg:col-span-5">
-          <h2 data-reveal id={`${service.slug}-titulo`} class="max-w-[12ch] text-heading">{service.title}</h2>
+          <h2 data-reveal={first ? 'load' : ''} id={`${service.slug}-titulo`} class="max-w-[12ch] text-heading">{service.title}</h2>
           {service.image && (
-            <div data-reveal style="--i:1" class="mt-8 lg:mt-12">
-              <Picture src={service.image} alt="" quality={75} formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 640, 960, 1280]} sizes="(min-width: 1344px) 520px, (min-width: 1024px) 38vw, 92vw" class="aspect-[3/2] w-full rounded-lg object-cover" />
+            <div data-reveal={first ? 'load' : ''} style="--i:1" class="mt-8 lg:mt-12">
+              <Picture src={service.image} alt="" quality={75} formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 640, 720, 1080, 1280]} sizes="(min-width: 1344px) 494px, (min-width: 1024px) 36vw, 92vw" loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : undefined} class="aspect-[3/2] w-full rounded-lg object-cover" />
             </div>
           )}
         </div>
-        <div data-reveal class="lg:col-span-7">
+        <div data-reveal={first ? 'load' : ''} class="lg:col-span-7">
           <p class="max-w-[58ch] text-lead">{service.description}</p>
           <div class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2">
             <div>
@@ -44,7 +46,7 @@ const { services, projects, labels, locale } = Astro.props;
                 <div>
                   <h3 class="font-semibold">{labels.related}</h3>
                   <ul class="mt-2">
-                    {related.map((p) => <li><a href={projectHref(locale, p.slug)} class="link inline-block py-1">{p.title}</a></li>)}
+                    {related.map((p) => <li><a href={projectHref(locale, p.slug)} class="link inline-block py-1">{p.title}, {p.kind}</a></li>)}
                   </ul>
                 </div>
               )}

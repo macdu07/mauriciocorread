@@ -40,7 +40,6 @@ const squares = [
       justify-content: space-around;
       overflow: hidden;
       pointer-events: none;
-      mask-image: linear-gradient(to bottom, transparent, #000 55%, #000 80%, transparent);
     }
     .particles span {
       flex: none;
@@ -59,12 +58,19 @@ const squares = [
       }
     }
   }
+  /* Cada cuadro aparece y se va con opacidad: una máscara sobre todo el fondo cuesta más batería. */
   @keyframes rise {
     from {
       transform: translateY(100%) rotate(-50deg);
+      opacity: 0;
+    }
+    20%,
+    45% {
+      opacity: 1;
     }
     to {
       transform: translateY(calc(-100cqh - 100%)) rotate(20deg);
+      opacity: 0;
     }
   }
 </style>

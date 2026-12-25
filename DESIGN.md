@@ -61,7 +61,7 @@ Una sola serie: bodegones de papel mate sobre crema, con luz de ventana desde ar
 
 Solo seis gestos. Usan `--ease-soft`, salvo el menú y los botones (`--ease-gentle`, que arranca despacio) y los cuadros (lineal):
 
-1. `data-reveal`: fundido con 14px de desplazamiento, una vez, al entrar en pantalla.
+1. `data-reveal`: fundido con 14px de desplazamiento, una vez, al entrar en pantalla. En la primera pantalla (`data-reveal="load"`) el mismo fundido arranca con el primer pintado, sin esperar al script.
 2. Hover: la captura sube 6px, la flecha avanza 4px, los colores cambian en 0,3s.
 3. La portada del proyecto se transforma en la del caso, y al volver hace el camino inverso, con View Transitions nativas. «Volver» usa el historial si se llegó desde el índice; si no, abre el índice en la tarjeta de ese proyecto. La cabecera queda fija durante el cambio de página.
 4. Portada de Inicio: cuadros claros que ascienden despacio detrás del texto (`Particles.astro`), en gunmetal al 9%. Es el único movimiento continuo del sitio y lleva un botón para pausarlo (WCAG 2.2.2).

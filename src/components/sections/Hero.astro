@@ -17,15 +17,15 @@ const { hero, settings } = Astro.props;
 <Particles />
 <section class="shell grid items-end gap-x-12 gap-y-12 pt-10 pb-4 md:grid-cols-12 lg:pt-16">
   <div class="md:col-span-8">
-    <h1 data-reveal class="max-w-[17ch] text-display">{hero.title}</h1>
-    <p data-reveal style="--i:1" class="mt-8 max-w-[46ch] text-lead text-muted-foreground">{hero.lead}</p>
-    <div data-reveal style="--i:2" class="mt-10 flex flex-wrap gap-3">
+    <h1 data-reveal="load" class="max-w-[17ch] text-display">{hero.title}</h1>
+    <p data-reveal="load" style="--i:1" class="mt-8 max-w-[46ch] text-lead text-muted-foreground">{hero.lead}</p>
+    <div data-reveal="load" style="--i:2" class="mt-10 flex flex-wrap gap-3">
       <ButtonLink href={hero.primaryCta.href} variant="accent">{hero.primaryCta.label}</ButtonLink>
       <ButtonLink href={whatsappHref(settings)} variant="outline" external>{hero.whatsappLabel}</ButtonLink>
     </div>
   </div>
-  <figure data-reveal style="--i:2" class="md:col-span-4">
-    <Picture src={portrait} alt={hero.portraitAlt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 640, 864]} sizes="(min-width: 768px) 30vw, 90vw" loading="eager" fetchpriority="high" class="aspect-square w-full rounded-lg object-cover md:aspect-[4/5]" />
+  <figure data-reveal="load" style="--i:2" class="md:col-span-4">
+    <Picture src={portrait} alt={hero.portraitAlt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 640, 864]} sizes="(min-width: 1344px) 480px, (min-width: 768px) 34vw, 90vw" loading="eager" fetchpriority="high" class="aspect-square w-full rounded-lg object-cover md:aspect-[4/5]" />
     <figcaption class="mt-3 flex items-center justify-between gap-4 text-base text-muted-foreground">
       {settings.siteName}, {settings.location}
       <!-- WCAG 2.2.2: todo movimiento continuo se puede detener. Sin JavaScript. -->

@@ -18,7 +18,7 @@ const channels = [
 <div class="shell">
   <ul class="border-b">
     {channels.map((c) => (
-      <li data-reveal class="border-t">
+      <li data-reveal="load" class="border-t">
         <a href={c.href} {...(c.external && { target: '_blank', rel: 'noopener' })} class="group grid items-center gap-x-8 gap-y-1 py-7 md:grid-cols-[12rem_1fr_auto] lg:py-9">
           <span class="text-muted-foreground">{c.label}</span>
           <span class="text-[clamp(1.25rem,0.9rem+2vw,2.75rem)] leading-tight font-medium tracking-[-0.03em] break-words">{c.value}{c.external && <NewTabHint />}</span>

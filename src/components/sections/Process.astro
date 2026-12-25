@@ -12,7 +12,7 @@ const { process } = Astro.props;
   <h2 data-reveal id="proceso-titulo" class="text-heading">{process.title}</h2>
   {process.image && (
     <div data-reveal class="mt-12 lg:mt-16">
-      <Picture src={process.image} alt="" quality={75} formats={['avif', 'webp']} fallbackFormat="webp" widths={[640, 960, 1280, 1920]} sizes="(min-width: 1344px) 1248px, 92vw" class="aspect-[7/3] w-full rounded-lg object-cover" />
+      <Picture src={process.image} alt="" quality={75} formats={['avif', 'webp']} fallbackFormat="webp" widths={[720, 1080, 1280, 1920]} sizes="(min-width: 1344px) 1248px, 92vw" class="aspect-[7/3] w-full rounded-lg object-cover" />
     </div>
   )}
   <ol class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">

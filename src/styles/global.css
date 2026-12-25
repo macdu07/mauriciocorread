@@ -8,6 +8,25 @@
   font-style: normal;
   font-display: swap;
 }
+/* Respaldo con las medidas de Geist: el titular no cambia de líneas cuando llega la fuente. */
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Arial');
+  font-weight: 100 449;
+  size-adjust: 101.8%;
+  ascent-override: 98.7%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Arial');
+  font-weight: 450 900;
+  size-adjust: 104.2%;
+  ascent-override: 96.4%;
+  descent-override: 28.3%;
+  line-gap-override: 0%;
+}
 
 /* Tokens con los nombres de shadcn/ui: cualquier componente que se añada hereda la marca. */
 :root {
@@ -63,7 +82,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Geist', 'Geist Fallback', ui-sans-serif, system-ui, sans-serif;
 
   /* Escala fluida. El interletrado se cierra solo en los titulares. */
   --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
@@ -174,8 +193,32 @@
   opacity: 1;
   transform: none;
 }
+/* Primera pantalla: el mismo fundido arranca con el primer pintado, sin esperar a ningún script.
+   Empieza en 0,01 y no en 0 porque Chrome no cuenta como pintado lo que tiene opacidad 0. */
+.motion [data-reveal='load'] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  animation: reveal 0.8s var(--ease-soft) calc(var(--i, 0) * 80ms) backwards;
+}
+@keyframes reveal {
+  from {
+    opacity: 0.01;
+    transform: translateY(14px);
+  }
+}
 .motion [data-reveal].is-instant {
   transition: none;
+  animation: none;
+}
+/* En papel o PDF no hay desplazamiento que revele las secciones: todo visible. */
+@media print {
+  .motion [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

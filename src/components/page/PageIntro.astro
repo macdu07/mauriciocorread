@@ -7,6 +7,6 @@ const { title, lead } = Astro.props;
 ---
 
 <header class="shell pt-12 pb-14 lg:pt-20 lg:pb-20">
-  <h1 data-reveal class="max-w-[16ch] text-display">{title}</h1>
-  <p data-reveal style="--i:1" class="mt-8 max-w-[50ch] text-lead text-muted-foreground">{lead}</p>
+  <h1 data-reveal="load" class="max-w-[16ch] text-display">{title}</h1>
+  <p data-reveal="load" style="--i:1" class="mt-8 max-w-[50ch] text-lead text-muted-foreground">{lead}</p>
 </header>

@@ -8,19 +8,21 @@ interface Props {
   /** `wide`: ocupa todo el ancho y suma la vista móvil. */
   size?: 'default' | 'wide';
   heading?: 'h2' | 'h3';
+  /** Tarjeta en la primera pantalla: entra sin esperar al script y su portada se carga con prioridad. */
+  priority?: boolean;
 }
-const { project: p, locale, size = 'default', heading: Heading = 'h3' } = Astro.props;
+const { project: p, locale, size = 'default', heading: Heading = 'h3', priority = false } = Astro.props;
 const wide = size === 'wide';
 ---
 
-<article id={p.slug} data-reveal class="group relative scroll-mt-8">
+<article id={p.slug} data-reveal={priority ? 'load' : ''} class="group relative scroll-mt-8">
   <div class:list={['relative overflow-hidden rounded-lg bg-card', wide ? 'aspect-[7/5] sm:aspect-[2/1]' : 'aspect-[7/5]']}>
     <div class:list={['absolute overflow-hidden rounded-md shadow-[0_24px_60px_-28px_rgb(29_39_48/0.45)] transition-transform duration-700 ease-soft group-hover:-translate-y-1.5', 'top-[9%] left-[6%] w-[88%]', wide && 'sm:w-[69%]']} style={`view-transition-name: cover-${p.slug}`}>
-      <Picture src={p.cover} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={wide ? [640, 1000, 1600] : [480, 800, 1200]} sizes={wide ? '(min-width: 640px) 60vw, 88vw' : '(min-width: 768px) 42vw, 86vw'} class="block w-full" />
+      <Picture src={p.cover} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={wide ? [640, 1080, 1600] : [480, 640, 1080]} sizes={wide ? '(min-width: 1344px) 861px, (min-width: 640px) 64vw, 81vw' : '(min-width: 1344px) 535px, (min-width: 768px) 41vw, 81vw'} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} class="block w-full" />
     </div>
     {wide && (
       <div class="absolute top-[20%] right-[6%] hidden w-[15%] overflow-hidden rounded-md shadow-[0_24px_60px_-20px_rgb(29_39_48/0.55)] transition-transform duration-700 ease-soft group-hover:-translate-y-3 sm:block">
-        <Picture src={p.mobile} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 420]} sizes="16vw" class="block w-full" />
+        <Picture src={p.mobile} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 420]} sizes="(min-width: 1344px) 187px, 14vw" class="block w-full" />
       </div>
     )}
   </div>
